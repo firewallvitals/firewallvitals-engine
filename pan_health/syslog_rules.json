@@ -1,0 +1,160 @@
+{
+ "version": "2026.10.17-1",
+ "note": "System-log classifier for the deep health tests (pan_health/deep.py): one rule per kind of event; first match wins. Built from the real PAN-OS 11.2.16 tech support files of 17 Oct 2026 (records/product/pan-health/pan_tsf_testables_research.md). eventid matches as a prefix because the CLI dump truncates event ids; the live platform store has full ids. Add a rule = add a line.",
+ "rules": [
+  {
+   "id": "system_start",
+   "subtype": "general",
+   "eventid": "system-start",
+   "regex": "",
+   "meaning": "restart"
+  },
+  {
+   "id": "system_shutdown",
+   "subtype": "general",
+   "eventid": "system-shutdown",
+   "regex": "",
+   "meaning": "shutdown"
+  },
+  {
+   "id": "uid_monitor_denied",
+   "subtype": "userid",
+   "eventid": "connect-server-moni",
+   "regex": "access denied",
+   "meaning": "User-ID server monitor: access denied"
+  },
+  {
+   "id": "uid_monitor_timeout",
+   "subtype": "userid",
+   "eventid": "connect-server-moni",
+   "regex": "timeout",
+   "meaning": "User-ID server monitor: connection timeout"
+  },
+  {
+   "id": "uid_cfg_fetch_failed",
+   "subtype": "userid",
+   "eventid": "last-cfg-fetch",
+   "regex": "failed",
+   "meaning": "User-ID config fetch failed"
+  },
+  {
+   "id": "own_tls_intercepted",
+   "subtype": "tls",
+   "eventid": "tls-X509-validation",
+   "regex": "self.signed certificate",
+   "meaning": "own cloud TLS: self-signed certificate in chain"
+  },
+  {
+   "id": "url_list_failed",
+   "subtype": "url-filtering",
+   "eventid": "url-download-failur",
+   "regex": "",
+   "meaning": "PAN-DB cloud list loading failed"
+  },
+  {
+   "id": "url_cloud_conn",
+   "subtype": "url-filtering",
+   "eventid": "url-cloud-connectio",
+   "regex": "",
+   "meaning": "URL cloud connection error"
+  },
+  {
+   "id": "url_election",
+   "subtype": "url-filtering",
+   "eventid": "cloud-election",
+   "regex": "",
+   "meaning": "URL cloud election failed"
+  },
+  {
+   "id": "wf_timeout",
+   "subtype": "wildfire",
+   "eventid": "wildfire-conn-faile",
+   "regex": "timeout",
+   "meaning": "WildFire connection timeout"
+  },
+  {
+   "id": "wf_resolve",
+   "subtype": "wildfire",
+   "eventid": "wildfire-conn-faile",
+   "regex": "resolve",
+   "meaning": "WildFire host not resolved"
+  },
+  {
+   "id": "wf_realtime",
+   "subtype": "",
+   "eventid": "",
+   "regex": "wildfire-realtime cloud",
+   "meaning": "WildFire real-time cloud unreachable"
+  },
+  {
+   "id": "dnssec_timeout",
+   "subtype": "dns-security",
+   "eventid": "",
+   "regex": "query timeout",
+   "meaning": "DNS Security query timeout"
+  },
+  {
+   "id": "dnssec_resolve",
+   "subtype": "dns-security",
+   "eventid": "",
+   "regex": "resolution failed",
+   "meaning": "DNS Security cloud name not resolved"
+  },
+  {
+   "id": "dnssec_conn",
+   "subtype": "dns-security",
+   "eventid": "",
+   "regex": "connectivity failed|connection fail",
+   "meaning": "DNS Security cloud connectivity failed"
+  },
+  {
+   "id": "log_hints_exceeded",
+   "subtype": "",
+   "eventid": "",
+   "regex": "hints on disk has exceeded",
+   "meaning": "log forwarding backlog (hints on disk exceeded)"
+  },
+  {
+   "id": "log_forward_fail",
+   "subtype": "",
+   "eventid": "",
+   "regex": "log forward(ing)? (failure|failed)|failed to forward log",
+   "meaning": "log forwarding failed"
+  },
+  {
+   "id": "content_not_activated",
+   "subtype": "",
+   "eventid": "",
+   "regex": "not updating new .* content since auto commit not done",
+   "meaning": "content waits for a commit"
+  },
+  {
+   "id": "content_download_failed",
+   "subtype": "",
+   "eventid": "",
+   "regex": "auto update agent failed to download|failed to check .* content upgrade info",
+   "meaning": "content download failed"
+  },
+  {
+   "id": "mlav_stopped",
+   "subtype": "",
+   "eventid": "",
+   "regex": "all machine learning engines stopped",
+   "meaning": "MLAV engines stopped"
+  },
+  {
+   "id": "ntp_fail",
+   "subtype": "ntpd",
+   "eventid": "",
+   "regex": "NTP sync to server .* failed",
+   "meaning": "NTP sync failed"
+  },
+  {
+   "id": "auth_fail",
+   "subtype": "auth",
+   "eventid": "auth-fail",
+   "regex": "",
+   "meaning": "failed login"
+  }
+ ]
+}

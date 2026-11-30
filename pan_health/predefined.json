@@ -1,0 +1,360 @@
+{
+ "_about": "Palo Alto's predefined URL-filtering profile(s) per content version, observed on real firewalls (tech support files and live reads); built by tools/predefined_scan.py. The engine uses it only when the source holds no copy of its own. points = [content, PAN-OS, date, source kind, count].",
+ "built": "2026-10-18",
+ "url-filtering": [
+  {
+   "content_first": 8870,
+   "content_last": 8900,
+   "pan_os": "11.1.0-h3 - 11.1.2-h3",
+   "seen": "2024-07 - 2024-10",
+   "evidence": "2 tech support files",
+   "profiles": {
+    "default": {
+     "block": [
+      "adult",
+      "questionable",
+      "abused-drugs",
+      "hacking",
+      "gambling",
+      "weapons",
+      "malware",
+      "phishing",
+      "command-and-control",
+      "grayware",
+      "ransomware",
+      "scanning-activity"
+     ],
+     "alert": [
+      "high-risk",
+      "medium-risk",
+      "newly-registered-domain",
+      "cryptocurrency",
+      "real-time-detection",
+      "artificial-intelligence"
+     ]
+    }
+   },
+   "points": [
+    [
+     8870,
+     "11.1.0-h3",
+     "2024-07-16",
+     "tsf",
+     1
+    ],
+    [
+     8900,
+     "11.1.2-h3",
+     "2024-10-04",
+     "tsf",
+     1
+    ]
+   ]
+  },
+  {
+   "content_first": 8923,
+   "content_last": 8923,
+   "pan_os": "11.1.4-h1 - 11.1.4-h4",
+   "seen": "2024-12",
+   "evidence": "2 tech support files",
+   "profiles": {
+    "default": {
+     "block": [
+      "adult",
+      "questionable",
+      "abused-drugs",
+      "hacking",
+      "gambling",
+      "weapons",
+      "malware",
+      "phishing",
+      "command-and-control",
+      "grayware",
+      "ransomware",
+      "scanning-activity"
+     ],
+     "alert": [
+      "high-risk",
+      "medium-risk",
+      "newly-registered-domain",
+      "cryptocurrency",
+      "real-time-detection",
+      "artificial-intelligence",
+      "remote-access"
+     ]
+    }
+   },
+   "points": [
+    [
+     8923,
+     "11.1.4-h1",
+     "2024-12-11",
+     "tsf",
+     1
+    ],
+    [
+     8923,
+     "11.1.4-h4",
+     "2024-12-11",
+     "tsf",
+     1
+    ]
+   ]
+  },
+  {
+   "content_first": 8983,
+   "content_last": 8997,
+   "pan_os": "11.1.6-h3 - 11.1.6-h10",
+   "seen": "2025-06 - 2025-07",
+   "evidence": "8 tech support files",
+   "profiles": {
+    "default": {
+     "block": [
+      "adult",
+      "questionable",
+      "abused-drugs",
+      "hacking",
+      "gambling",
+      "weapons",
+      "malware",
+      "phishing",
+      "command-and-control",
+      "grayware",
+      "ransomware",
+      "scanning-activity",
+      "compromised-website"
+     ],
+     "alert": [
+      "high-risk",
+      "medium-risk",
+      "newly-registered-domain",
+      "cryptocurrency",
+      "real-time-detection",
+      "artificial-intelligence",
+      "remote-access",
+      "AI-code-assistant",
+      "AI-conversational-assistant",
+      "AI-writing-assistant",
+      "AI-media-service",
+      "AI-data-and-workflow-optimizer",
+      "AI-platform-service",
+      "AI-meeting-assistant",
+      "AI-website-generator"
+     ]
+    }
+   },
+   "points": [
+    [
+     8983,
+     "11.1.6-h3",
+     "2025-06-03",
+     "tsf",
+     3
+    ],
+    [
+     8995,
+     "11.1.6-h10",
+     "2025-07-07",
+     "tsf",
+     3
+    ],
+    [
+     8997,
+     "11.1.6-h10",
+     "2025-07-09",
+     "tsf",
+     2
+    ]
+   ]
+  },
+  {
+   "content_first": 9027,
+   "content_last": 9044,
+   "pan_os": "11.1.10-h1 - 11.2.7-h4",
+   "seen": "2025-10 - 2025-12",
+   "evidence": "5 tech support files",
+   "profiles": {
+    "default": {
+     "block": [
+      "adult",
+      "questionable",
+      "abused-drugs",
+      "hacking",
+      "gambling",
+      "weapons",
+      "malware",
+      "phishing",
+      "command-and-control",
+      "grayware",
+      "ransomware",
+      "scanning-activity",
+      "compromised-website"
+     ],
+     "alert": [
+      "high-risk",
+      "medium-risk",
+      "newly-registered-domain",
+      "cryptocurrency",
+      "real-time-detection",
+      "artificial-intelligence",
+      "remote-access",
+      "AI-code-assistant",
+      "AI-conversational-assistant",
+      "AI-writing-assistant",
+      "AI-media-service",
+      "AI-data-and-workflow-optimizer",
+      "AI-platform-service",
+      "AI-meeting-assistant",
+      "AI-website-generator",
+      "file-converter"
+     ]
+    }
+   },
+   "points": [
+    [
+     9027,
+     "11.1.10-h1",
+     "2025-10-08",
+     "tsf",
+     2
+    ],
+    [
+     9044,
+     "11.2.7-h4",
+     "2025-12-08",
+     "tsf",
+     1
+    ],
+    [
+     9044,
+     "11.2.7-h4",
+     "2025-12-09",
+     "tsf",
+     2
+    ]
+   ]
+  },
+  {
+   "content_first": 9087,
+   "content_last": 9160,
+   "pan_os": "11.2.10-h3 - 11.2.16",
+   "seen": "2026-04 - 2026-10",
+   "evidence": "5 tech support files, 3 live reads",
+   "profiles": {
+    "default": {
+     "block": [
+      "adult",
+      "questionable",
+      "abused-drugs",
+      "hacking",
+      "gambling",
+      "weapons",
+      "malware",
+      "phishing",
+      "command-and-control",
+      "grayware",
+      "ransomware",
+      "scanning-activity",
+      "compromised-website"
+     ],
+     "alert": [
+      "high-risk",
+      "medium-risk",
+      "newly-registered-domain",
+      "cryptocurrency",
+      "real-time-detection",
+      "artificial-intelligence",
+      "remote-access",
+      "AI-code-assistant",
+      "AI-conversational-assistant",
+      "AI-writing-assistant",
+      "AI-media-service",
+      "AI-data-and-workflow-optimizer",
+      "AI-platform-service",
+      "AI-meeting-assistant",
+      "AI-website-generator",
+      "file-converter",
+      "browser-runtime-attack"
+     ]
+    }
+   },
+   "points": [
+    [
+     9087,
+     "11.2.10-h3",
+     "2026-04-07",
+     "tsf",
+     3
+    ],
+    [
+     9160,
+     "11.2.16",
+     "2026-10-17",
+     "tsf",
+     2
+    ],
+    [
+     9160,
+     "11.2.16",
+     "2026-10-18",
+     "live",
+     3
+    ]
+   ]
+  }
+ ],
+ "dns-security-categories": {
+  "categories": {
+   "pan-adns-sec-dnsmisconfig": {
+    "label": "Dns Misconfiguration Domains",
+    "default": "allow"
+   },
+   "pan-adns-sec-hijacking": {
+    "label": "Hijacking Domains",
+    "default": "allow"
+   },
+   "pan-dns-sec-adtracking": {
+    "label": "Ad Tracking Domains",
+    "default": "allow"
+   },
+   "pan-dns-sec-benign": {
+    "label": "Benign Domains",
+    "default": "allow"
+   },
+   "pan-dns-sec-cc": {
+    "label": "Command and Control Domains",
+    "default": "block"
+   },
+   "pan-dns-sec-ddns": {
+    "label": "Dynamic DNS Hosted Domains",
+    "default": "allow"
+   },
+   "pan-dns-sec-grayware": {
+    "label": "Grayware Domains",
+    "default": "block"
+   },
+   "pan-dns-sec-malware": {
+    "label": "Malware Domains",
+    "default": "block"
+   },
+   "pan-dns-sec-parked": {
+    "label": "Parked Domains",
+    "default": "allow"
+   },
+   "pan-dns-sec-phishing": {
+    "label": "Phishing Domains",
+    "default": "block"
+   },
+   "pan-dns-sec-proxy": {
+    "label": "Proxy Avoidance and Anonymizers",
+    "default": "block"
+   },
+   "pan-dns-sec-recent": {
+    "label": "Newly Registered Domains",
+    "default": "allow"
+   }
+  },
+  "seen": "2024-07 - 2026-10",
+  "evidence": "11 tech support file dates, 1 live read date; labels and defaults identical in every input"
+ }
+}

@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run 187 fixture tests
+        run: python3 tests/fixture_test.py
+      - name: Smoke-test CLI on IronSkillet template
+        run: |
+          python3 -m pan_health --config-xml examples/ironskillet-panos-10.2.xml --md /tmp/iron.md --json /tmp/iron.json || test $? -eq 2
+          test -s /tmp/iron.md
+          test -s /tmp/iron.json
+      - name: Verify zero third-party dependencies
+        run: |
+          python3 - <<'PY'
+          import ast, sys
+          from pathlib import Path
+          stdlib = set(sys.stdlib_module_names)
+          bad = set()
+          for py in Path("pan_health").glob("*.py"):
+              for node in ast.walk(ast.parse(py.read_text())):
+                  if isinstance(node, ast.Import):
+                      for a in node.names:
+                          mod = a.name.split(".")[0]
+                          if mod not in stdlib and mod != "pan_health":
+                              bad.add(mod)
+                  elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
+                      mod = node.module.split(".")[0]
+                      if mod not in stdlib and mod != "pan_health":
+                          bad.add(mod)
+          assert not bad, f"Unexpected third-party imports: {sorted(bad)}"
+          print("Zero third-party imports verified.")
+          PY

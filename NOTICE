@@ -1,0 +1,13 @@
+FirewallVitals Engine
+Copyright 2026 Louwrens Fourie / Wolken Ware (https://firewallvitals.com)
+
+This product includes software developed by Louwrens Fourie for FirewallVitals
+(https://firewallvitals.com · https://wolkenware.com).
+
+Examples include Palo Alto Networks' public IronSkillet day-one template
+(examples/ironskillet-panos-10.2.xml), Copyright (c) 2018 Palo Alto Networks,
+licensed under the MIT License (see examples/IRONSKILLET-LICENSE.txt).
+
+Palo Alto Networks, PAN-OS, Panorama, GlobalProtect and Strata are registered
+trademarks of Palo Alto Networks, Inc. This is an independent project and is
+not affiliated with or endorsed by Palo Alto Networks, Inc.

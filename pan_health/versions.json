@@ -1,0 +1,218 @@
+{
+  "version": "2026.10.21-scope23",
+  "researched_at": "2026-10-17",
+  "note": "PAN-OS support matrix of the health engine (owner 17 Oct 2026: record the version research). Data, not code: update when Palo Alto publishes new end-of-life dates or a new release is tested on real tech support files. Source: Palo Alto Networks official End-of-Life summary (reviewed October 2026).",
+  "support": {
+    "full": [
+      "10.0",
+      "10.1",
+      "10.2",
+      "11.0",
+      "11.1",
+      "11.2",
+      "12.1",
+      "12.2"
+    ],
+    "full_pending_fixtures": [],
+    "best_effort": [],
+    "legacy_best_effort": [],
+    "majors": [
+      10,
+      11,
+      12
+    ]
+  },
+  "eol_warn_days": 180,
+  "releases": [
+    {
+      "release": "12.2",
+      "ga": "2026-07-30",
+      "eol": "2029-07-30",
+      "extended_end": "2030-07-30",
+      "status": "supported"
+    },
+    {
+      "release": "12.1",
+      "ga": "2025-08-28",
+      "eol": "2028-08-28",
+      "extended_end": "2029-08-28",
+      "status": "supported"
+    },
+    {
+      "release": "11.2",
+      "ga": "2024-05-02",
+      "eol": "2027-05-02",
+      "extended_end": "2027-08-31",
+      "status": "supported"
+    },
+    {
+      "release": "11.1",
+      "ga": "2023-11-03",
+      "eol": "2027-05-03",
+      "extended_end": "2027-08-31",
+      "status": "supported"
+    },
+    {
+      "release": "11.0",
+      "ga": "2022-11-17",
+      "eol": "2024-11-17",
+      "extended_end": null,
+      "status": "eol"
+    },
+    {
+      "release": "10.2",
+      "ga": "2022-02-27",
+      "eol": "2025-08-27",
+      "extended_end": "2027-03-31",
+      "status": "extended_support_only"
+    },
+    {
+      "release": "10.1",
+      "ga": "2021-05-31",
+      "eol": "2024-12-01",
+      "extended_end": "2026-03-31",
+      "status": "eol"
+    },
+    {
+      "release": "10.0",
+      "ga": "2020-07-16",
+      "eol": "2022-07-16",
+      "extended_end": null,
+      "status": "eol"
+    },
+    {
+      "release": "9.1",
+      "ga": "2019-12-13",
+      "eol": "2024-06-30",
+      "extended_end": null,
+      "status": "eol"
+    },
+    {
+      "release": "9.0-XFR",
+      "ga": "2019-09-19",
+      "eol": "2020-09-19",
+      "extended_end": null,
+      "status": "eol"
+    },
+    {
+      "release": "9.0",
+      "ga": "2019-02-06",
+      "eol": "2022-03-01",
+      "extended_end": null,
+      "status": "eol"
+    },
+    {
+      "release": "8.1",
+      "ga": "2018-03-01",
+      "eol": "2022-03-01",
+      "extended_end": null,
+      "status": "eol"
+    },
+    {
+      "release": "8.0",
+      "ga": "2017-01-29",
+      "eol": "2019-10-31",
+      "extended_end": null,
+      "status": "eol"
+    }
+  ],
+  "tested_on": {
+    "updated": "2026-10-18",
+    "note": "Real files the engine was tested on (tools/tested_versions.py over the regression set); a release not listed here is supported from research only.",
+    "majors": {
+      "10": [
+        "10.2"
+      ],
+      "11": [
+        "11.0",
+        "11.1",
+        "11.2"
+      ]
+    },
+    "releases": {
+      "10.2": {
+        "files": 5,
+        "kinds": {
+          "configuration export": 5
+        },
+        "builds": [
+          "10.2.2"
+        ]
+      },
+      "11.0": {
+        "files": 2,
+        "kinds": {
+          "configuration export": 2
+        },
+        "builds": [
+          "11.0.2",
+          "11.0.3"
+        ]
+      },
+      "11.1": {
+        "files": 39,
+        "kinds": {
+          "configuration export": 24,
+          "tech support file": 15
+        },
+        "builds": [
+          "11.1.0",
+          "11.1.0-h3",
+          "11.1.10",
+          "11.1.10-h1",
+          "11.1.2",
+          "11.1.2-h3",
+          "11.1.4",
+          "11.1.4-h1",
+          "11.1.4-h4",
+          "11.1.6",
+          "11.1.6-h10",
+          "11.1.6-h3"
+        ]
+      },
+      "11.2": {
+        "files": 19,
+        "kinds": {
+          "configuration export": 9,
+          "tech support file": 8,
+          "stats dump": 2
+        },
+        "builds": [
+          "11.2.10",
+          "11.2.10-h3",
+          "11.2.16",
+          "11.2.7",
+          "11.2.7-h4"
+        ],
+        "stats_evidence": "Two frozen PAN-OS11.2.16 stats captures; actual browser and offline-pair acceptance PH-273,21October2026. Exact current-bundle regression recorded separately in PH-277.",
+        "historical_live_observations_excluded_from_file_support": 3
+      }
+    },
+    "simulated": {
+      "updated": "2026-10-18",
+      "note": "tools/simulate_release.py: real files re-run as this release; identical = every verdict and summary the same apart from the version row. Proves the engine's version handling, not the file layout of the release (that rests on the research).",
+      "releases": {
+        "12.1": {
+          "files": 70,
+          "identical": 70,
+          "from": {
+            "10.2": 6,
+            "11.0": 2,
+            "11.1": 41,
+            "11.2": 21
+          }
+        },
+        "12.2": {
+          "files": 70,
+          "identical": 70,
+          "from": {
+            "10.2": 6,
+            "11.0": 2,
+            "11.1": 41,
+            "11.2": 21
+          }
+        }
+      }
+    }
+  }
+}

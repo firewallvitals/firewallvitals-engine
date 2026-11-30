@@ -1,0 +1,315 @@
+{
+ "version": "2026.10.19-3",
+ "note": "Stats-dump tables and field names (activity.py). From a REAL PAN-OS 11.2.16 stats dump of 17 Oct 2026 (PA-1410): reports/*Report.xml (totals: ApplicationReport name/nbytes/nsess, ThreatReport threatid/severity-of-threatid/count, URLCategoryReport category/count, RiskReport, SubcategoryReport, TechnologyReport, Source/DestinationCountryReport, DataReport) and statsv2/reports/*Report.xml (per vsys / rule / zone / action: ApplicationReport app/category-of-app/subcategory-of-app/risk-of-app/technology-of-app/action/rule/from/to/sessions/bytes, ThreatReport, URLCategoryReport with url_domain, WildfireReport, DataReport, ApplicationNonStandardPortReport). Tables are tried in the order listed; names exact, case-insensitive.",
+ "tables": {
+  "applications": {
+   "names": [
+    "statsv2/ApplicationReport",
+    "ApplicationReport"
+   ],
+   "fields": {
+    "app": [
+     "app",
+     "name"
+    ],
+    "bytes": [
+     "bytes",
+     "nbytes"
+    ],
+    "sessions": [
+     "sessions",
+     "nsess"
+    ],
+    "risk": [
+     "risk-of-app",
+     "risk"
+    ],
+    "category": [
+     "category-of-app"
+    ],
+    "subcategory": [
+     "subcategory-of-app"
+    ],
+    "technology": [
+     "technology-of-app"
+    ],
+    "action": [
+     "action"
+    ],
+    "rule": [
+     "rule"
+    ],
+    "from": [
+     "from"
+    ],
+    "to": [
+     "to"
+    ],
+    "vsys": [
+     "vsys"
+    ]
+   }
+  },
+  "threats": {
+   "names": [
+    "statsv2/ThreatReport",
+    "ThreatReport"
+   ],
+   "fields": {
+    "name": [
+     "threatid",
+     "name"
+    ],
+    "severity": [
+     "severity-of-threatid",
+     "severity"
+    ],
+    "count": [
+     "count"
+    ],
+    "type": [
+     "subtype"
+    ],
+    "category": [
+     "category-of-threatid"
+    ],
+    "app": [
+     "app"
+    ],
+    "from": [
+     "from"
+    ],
+    "to": [
+     "to"
+    ],
+    "action": [
+     "action"
+    ]
+   }
+  },
+  "url_categories": {
+   "names": [
+    "URLCategoryReport",
+    "statsv2/URLCategoryReport"
+   ],
+   "fields": {
+    "category": [
+     "category"
+    ],
+    "count": [
+     "count"
+    ]
+   }
+  },
+  "url_domains": {
+   "names": [
+    "statsv2/URLCategoryReport"
+   ],
+   "fields": {
+    "category": [
+     "category"
+    ],
+    "count": [
+     "count"
+    ],
+    "domain": [
+     "url_domain"
+    ]
+   }
+  },
+  "files": {
+   "names": [
+    "statsv2/DataReport",
+    "DataReport"
+   ],
+   "fields": {
+    "name": [
+     "threatid"
+    ],
+    "count": [
+     "count"
+    ],
+    "app": [
+     "app"
+    ],
+    "direction": [
+     "direction"
+    ],
+    "from": [
+     "from"
+    ],
+    "to": [
+     "to"
+    ],
+    "type": [
+     "subtype"
+    ]
+   }
+  },
+  "additional_threats": {
+   "names": [
+    "statsv2/WildfireReport"
+   ],
+   "fields": {
+    "name": [
+     "threatid",
+     "name"
+    ],
+    "severity": [
+     "severity-of-threatid",
+     "severity"
+    ],
+    "count": [
+     "count"
+    ],
+    "type": [
+     "subtype"
+    ],
+    "category": [
+     "category-of-threatid"
+    ],
+    "app": [
+     "app"
+    ],
+    "from": [
+     "from"
+    ],
+    "to": [
+     "to"
+    ],
+    "action": [
+     "action"
+    ]
+   }
+  },
+  "ports": {
+   "names": [
+    "statsv2/ApplicationNonStandardPortReport"
+   ],
+   "fields": {
+    "app": [
+     "app"
+    ],
+    "port": [
+     "dport"
+    ],
+    "rule": [
+     "rule"
+    ],
+    "action": [
+     "action"
+    ],
+    "bytes": [
+     "bytes"
+    ],
+    "sessions": [
+     "sessions"
+    ],
+    "vsys": [
+     "vsys"
+    ]
+   }
+  }
+ },
+ "risky_classes": {
+  "remote access": {
+   "subcategory": [
+    "remote-access"
+   ],
+   "apps": [
+    "teamviewer",
+    "anydesk",
+    "^vnc",
+    "ms-rdp",
+    "logmein",
+    "splashtop",
+    "screenconnect",
+    "connectwise",
+    "rustdesk",
+    "radmin",
+    "ammyy"
+   ]
+  },
+  "proxies and anonymisers": {
+   "subcategory": [
+    "proxy"
+   ],
+   "apps": [
+    "^tor",
+    "psiphon",
+    "ultrasurf",
+    "hotspot-shield",
+    "freegate",
+    "tunnelbear",
+    "nordvpn",
+    "expressvpn",
+    "http-proxy",
+    "socks"
+   ]
+  },
+  "peer to peer": {
+   "technology": [
+    "peer-to-peer"
+   ],
+   "apps": [
+    "bittorrent",
+    "emule",
+    "gnutella",
+    "ares",
+    "utorrent",
+    "soulseek"
+   ]
+  },
+  "file sharing": {
+   "subcategory": [
+    "file-sharing"
+   ],
+   "apps": [
+    "mega",
+    "wetransfer",
+    "mediafire",
+    "4shared",
+    "rapidgator",
+    "sendspace",
+    "anonfiles"
+   ]
+  },
+  "generative AI": {
+   "subcategory": [
+    "artificial-intelligence"
+   ],
+   "apps": [
+    "openai",
+    "chatgpt",
+    "anthropic",
+    "claude",
+    "gemini",
+    "copilot",
+    "deepseek",
+    "perplexity",
+    "mistral"
+   ]
+  }
+ },
+ "encrypted_apps": [
+  "ssl",
+  "quic",
+  "web-browsing-ssl",
+  "http2-ssl"
+ ],
+ "encrypted_subcategories": [
+  "encrypted-tunnel"
+ ],
+ "malicious_url_categories": [
+  "command-and-control",
+  "malware",
+  "phishing",
+  "ransomware",
+  "grayware",
+  "dynamic-dns",
+  "newly-registered-domain",
+  "parked",
+  "compromised-website",
+  "high-risk"
+ ]
+}

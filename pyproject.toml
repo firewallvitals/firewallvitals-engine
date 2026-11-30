@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "firewallvitals-engine"
+version = "1.10.16"
+description = "Zero-dependency offline and read-only health, licence, and best-practice analysis engine for Palo Alto Networks PAN-OS firewalls."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+authors = [
+  { name = "Louwrens Fourie", email = "info@firewallvitals.com" },
+]
+keywords = ["palo-alto", "pan-os", "firewall", "security-audit", "tsf", "best-practices", "network-security"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: System Administrators",
+  "Intended Audience :: Information Technology",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Security",
+  "Topic :: System :: Networking :: Firewalls",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://firewallvitals.com"
+"Web App (Zero-Login)" = "https://firewallvitals.com/"
+"Checks Catalogue" = "https://firewallvitals.com/checks"
+"Consulting & Migrations" = "https://firewallvitals.com/services"
+Repository = "https://github.com/firewallvitals/firewallvitals-engine"
+Issues = "https://github.com/firewallvitals/firewallvitals-engine/issues"
+
+[project.scripts]
+pan-health = "pan_health.__main__:main"
+firewallvitals-engine = "pan_health.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["pan_health*"]
+
+[tool.setuptools.package-data]
+pan_health = ["*.json"]

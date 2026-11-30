@@ -1,0 +1,1969 @@
+{
+  "version": "2026.10.21-licences24",
+  "features": [
+    {
+      "id": "threat_prevention",
+      "slug": "threat_prevention",
+      "name": "Threat Prevention",
+      "kind": "",
+      "status": "current",
+      "status_note": "End-of-sale 16 Jun 2025 (TP and DNS Security SKUs), replaced by Advanced Threat Prevention; not an end-of-life - existing licences are supported to the end of their term (vendor end-of-sale page; the TP licence-options page also says TP is no longer available to new customers).",
+      "match": [
+        "Threat Prevention"
+      ],
+      "candidates": [],
+      "covers": [],
+      "requires": [],
+      "adds": "Threat Prevention gives the firewall Palo Alto Networks' signature feeds for intrusion prevention (known exploits), antivirus, and anti-spyware (spyware and command-and-control traffic). It also turns on DNS sinkholing of known malicious domains and the vendor-maintained block lists of malicious, high-risk, bulletproof-hosting and Tor exit IP addresses. Without it the firewall still identifies applications, but it receives no threat signatures, so its threat profiles cannot recognise known attacks or malware.",
+      "page": {
+        "url": "https://www.paloaltonetworks.com/network-security/threat-prevention",
+        "title": "Threat prevention product URL (now serves the Advanced Threat Prevention page)"
+      },
+      "unlocks": "IPS (vulnerability), anti-spyware and antivirus signatures",
+      "use": [
+        {
+          "profile_type": "vulnerability",
+          "meaning": "vulnerability profile on allow rules"
+        },
+        {
+          "profile_type": "spyware",
+          "meaning": "anti-spyware profile on allow rules"
+        },
+        {
+          "profile_type": "virus",
+          "meaning": "antivirus profile on allow rules"
+        }
+      ],
+      "health": [
+        "content.threats",
+        "content.antivirus",
+        "content.update_jobs"
+      ],
+      "needs_decryption": true
+    },
+    {
+      "id": "advanced_threat_prevention",
+      "slug": "advanced_threat_prevention",
+      "name": "Advanced Threat Prevention",
+      "kind": "",
+      "status": "current",
+      "status_note": "",
+      "match": [
+        "Advanced Threat Prevention",
+        "Adv Threat Prevention"
+      ],
+      "candidates": [],
+      "covers": [
+        "threat_prevention"
+      ],
+      "requires": [],
+      "adds": "Advanced Threat Prevention includes everything in Threat Prevention. It adds machine-learning analysis of live traffic that can catch command-and-control channels and exploit attempts (such as SQL or command injection) that no signature exists for yet. Suspicious traffic is checked inline against cloud detection models, and on supported firewalls also by on-box deep-learning models, so new attacks can be blocked as they happen instead of after a signature is published.",
+      "page": {
+        "url": "https://www.paloaltonetworks.com/network-security/advanced-threat-prevention",
+        "title": "Advanced Threat Prevention (product page)"
+      },
+      "unlocks": "Threat Prevention plus inline cloud analysis (machine-learning detection of unknown C2 and exploits)",
+      "use": [
+        {
+          "xpath": ".//profiles/spyware/entry/cloud-inline-analysis",
+          "text": "yes",
+          "meaning": "inline cloud analysis on anti-spyware profiles"
+        },
+        {
+          "xpath": ".//profiles/vulnerability/entry/mica-engine-vulnerability-enabled/entry",
+          "meaning": "inline cloud analysis on vulnerability profiles"
+        }
+      ],
+      "health": [
+        "content.threats",
+        "cloud.client.WifUpload"
+      ],
+      "needs_decryption": true
+    },
+    {
+      "id": "advanced_threat_prevention_plus",
+      "slug": "advanced_threat_prevention_plus",
+      "name": "Advanced Threat Prevention Plus",
+      "kind": "",
+      "status": "current",
+      "status_note": "",
+      "match": [
+        "Advanced Threat Prevention Plus"
+      ],
+      "candidates": [],
+      "covers": [
+        "advanced_threat_prevention",
+        "threat_prevention"
+      ],
+      "requires": [],
+      "adds": "Includes Advanced Threat Prevention and adds Frontier Virtual Patching. PA-Series requires PAN-OS 12.2.4 or later; VM-Series requires Software NGFW Credits (VM Flex), with platform support checked separately. Generic vulnerability settings, content-download jobs and ATP cloud health do not establish virtual patching operation.",
+      "page": {
+        "url": "https://docs.paloaltonetworks.com/advanced-threat-prevention/activation-and-onboarding/threat-prevention-license-options",
+        "title": "Advanced Threat Prevention licence options"
+      },
+      "unlocks": "",
+      "use": [],
+      "health": [],
+      "needs_decryption": false,
+      "min_pan_os": "12.2.4",
+      "capability_note": "Frontier Virtual Patching configuration and enforcement are not established by this TSF parser."
+    },
+    {
+      "id": "wildfire",
+      "slug": "wildfire",
+      "name": "WildFire",
+      "kind": "",
+      "status": "current",
+      "status_note": "End-of-sale 1 Mar 2024, replaced by Advanced WildFire; not an end-of-life (vendor end-of-sale page).",
+      "match": [
+        "WildFire License"
+      ],
+      "candidates": [],
+      "covers": [],
+      "requires": [],
+      "adds": "The WildFire subscription extends cloud sandbox analysis from Windows executables to documents, PDFs, Android apps, Java, scripts, archives and links in email. Protections for newly found malware reach the firewall in near real time instead of a day or more later. It also enables on-box machine-learning checks that block malicious variants of executables, scripts and Office files as they pass through.",
+      "page": {
+        "url": "https://www.paloaltonetworks.com/network-security/wildfire",
+        "title": "WildFire (product page)"
+      },
+      "unlocks": "file analysis in the WildFire cloud and WildFire signatures",
+      "use": [
+        {
+          "profile_type": "wildfire-analysis",
+          "meaning": "WildFire analysis profile on allow rules"
+        }
+      ],
+      "health": [
+        "cloud.wildfire",
+        "content.wildfire"
+      ],
+      "needs_decryption": true
+    },
+    {
+      "id": "advanced_wildfire",
+      "slug": "advanced_wildfire",
+      "name": "Advanced WildFire",
+      "kind": "",
+      "status": "current",
+      "status_note": "",
+      "match": [
+        "Advanced WildFire License"
+      ],
+      "candidates": [],
+      "covers": [
+        "wildfire"
+      ],
+      "requires": [],
+      "adds": "Advanced WildFire includes everything in WildFire. It adds a deeper cloud analysis stage that watches a suspicious program's memory while it runs, to catch malware built to hide from ordinary sandboxes. On PAN-OS 11.1 and later the firewall can also hold an executable download while cloud machine-learning models give a verdict, so a new malicious file can be stopped before it reaches the user.",
+      "page": {
+        "url": "https://www.paloaltonetworks.com/network-security/advanced-wildfire",
+        "title": "Advanced WildFire (product page)"
+      },
+      "unlocks": "WildFire plus inline machine learning and inline cloud analysis of files",
+      "use": [
+        {
+          "profile_type": "wildfire-analysis",
+          "meaning": "WildFire analysis profile on allow rules"
+        },
+        {
+          "xpath": ".//profiles/virus/entry/mlav-engine-filebased-enabled/entry/mlav-policy-action",
+          "text": "enable",
+          "meaning": "WildFire inline ML enabled on antivirus profiles"
+        }
+      ],
+      "health": [
+        "cloud.wildfire",
+        "content.wildfire",
+        "cloud.client.WifUpload"
+      ],
+      "needs_decryption": true
+    },
+    {
+      "id": "url_filtering",
+      "slug": "url_filtering",
+      "name": "URL Filtering",
+      "kind": "",
+      "status": "retired",
+      "status_note": "No longer sold standalone - folded into Advanced URL Filtering (a distributor notice quoted in the community gives 1 Nov 2021 for the URL4 SKUs; no official end-of-sale entry). Advanced URL Filtering renewals deliver an Advanced URL Filtering licence plus a PAN-DB licence with the same expiry (KB). BrightCloud URL Filtering: end-of-sale 31 Jul 2018, end-of-life 31 Jul 2021 (vendor end-of-sale page).",
+      "match": [
+        "BrightCloud URL Filtering",
+        "PAN-DB URL Filtering"
+      ],
+      "candidates": [],
+      "covers": [],
+      "requires": [],
+      "adds": "URL Filtering lets the firewall look up every web address in the vendor's cloud URL database and apply your rules per category, for example blocking malware, phishing and command-and-control sites and stopping staff from typing their company password into untrusted sites. Without it the firewall can only act on lists you maintain yourself. This subscription is no longer sold on its own; its functions are now part of Advanced URL Filtering, and existing licences keep working until their term ends.",
+      "page": {
+        "url": "https://docs.paloaltonetworks.com/ngfw/administration/subscriptions/all-subscriptions",
+        "title": "Subscriptions You Can Use With the Firewall (URL Filtering no longer standalone)"
+      },
+      "unlocks": "PAN-DB URL categories and the URL cloud",
+      "use": [
+        {
+          "profile_type": "url-filtering",
+          "meaning": "URL filtering profile on allow rules"
+        }
+      ],
+      "health": [
+        "cloud.url",
+        "content.url"
+      ],
+      "needs_decryption": true
+    },
+    {
+      "id": "advanced_url_filtering",
+      "slug": "advanced_url_filtering",
+      "name": "Advanced URL Filtering",
+      "kind": "",
+      "status": "current",
+      "status_note": "",
+      "match": [
+        "Advanced URL Filtering"
+      ],
+      "candidates": [],
+      "covers": [
+        "url_filtering"
+      ],
+      "requires": [],
+      "adds": "Advanced URL Filtering includes everything in URL Filtering and adds real-time analysis of web pages that are too new to be in the URL database. Suspicious pages are examined by machine-learning engines on the firewall and in the vendor's cloud, so freshly created phishing pages and pages carrying malicious JavaScript can be blocked on first visit instead of after they have been catalogued. It needs HTTPS decryption to see the content of encrypted pages.",
+      "page": {
+        "url": "https://www.paloaltonetworks.com/network-security/advanced-url-filtering",
+        "title": "Advanced URL Filtering product page"
+      },
+      "unlocks": "URL Filtering plus inline categorization of new and unknown pages",
+      "use": [
+        {
+          "xpath": ".//profiles/url-filtering/entry/cloud-inline-cat",
+          "text": "yes",
+          "meaning": "cloud inline categorization on URL profiles"
+        },
+        {
+          "xpath": ".//profiles/url-filtering/entry/local-inline-cat",
+          "text": "yes",
+          "meaning": "local inline categorization on URL profiles"
+        }
+      ],
+      "health": [
+        "cloud.url",
+        "content.url",
+        "cloud.client.WifUpload"
+      ],
+      "needs_decryption": true
+    },
+    {
+      "id": "dns_security",
+      "slug": "dns_security",
+      "name": "DNS Security",
+      "kind": "",
+      "status": "current",
+      "status_note": "End-of-sale 16 Jun 2025, replaced by Advanced DNS Security; not an end-of-life (vendor end-of-sale page).",
+      "match": [
+        "DNS Security"
+      ],
+      "candidates": [],
+      "covers": [],
+      "requires": [
+        [
+          "threat_prevention",
+          "advanced_threat_prevention"
+        ]
+      ],
+      "adds": "DNS Security checks every domain name your devices look up against the vendor's cloud service, which spots malicious domains as they appear, including machine-generated domains and data hidden inside DNS traffic. Lookups for command-and-control, malware, phishing and other risky domains can be blocked or redirected to a sinkhole, which also shows which internal devices are infected. Without it the firewall only has the slower, locally downloaded DNS signatures that come with Threat Prevention.",
+      "page": {
+        "url": "https://www.paloaltonetworks.com/resources/datasheets/dns-security-service",
+        "title": "DNS Security datasheet (summary page with download)"
+      },
+      "unlocks": "DNS Security cloud categories (C2, malware, phishing, DGA, tunnelling ...)",
+      "use": [
+        {
+          "xpath": ".//profiles/spyware/entry/botnet-domains/dns-security-categories/entry",
+          "meaning": "DNS Security categories in anti-spyware profiles"
+        }
+      ],
+      "health": [],
+      "needs_decryption": false
+    },
+    {
+      "id": "advanced_dns_security",
+      "slug": "advanced_dns_security",
+      "name": "Advanced DNS Security",
+      "kind": "",
+      "status": "current",
+      "status_note": "",
+      "match": [
+        "Advanced DNS Security"
+      ],
+      "candidates": [],
+      "covers": [
+        "dns_security"
+      ],
+      "requires": [
+        [
+          "threat_prevention",
+          "advanced_threat_prevention"
+        ]
+      ],
+      "adds": "Advanced DNS Security adds real-time analysis of the answers DNS servers send back, not only of the names being asked for. That lets the firewall detect when a legitimate domain has been hijacked to point at an attacker, and warn about your own public domains that have stale or claimable DNS records an attacker could take over. It includes everything in DNS Security and needs PAN-OS 11.2 or later for the full response analysis.",
+      "page": {
+        "url": "https://www.paloaltonetworks.com/network-security/advanced-dns-security",
+        "title": "Advanced DNS Security product page"
+      },
+      "unlocks": "DNS Security plus real-time analysis of DNS responses (hijacking, misconfigured domains)",
+      "use": [
+        {
+          "xpath": ".//profiles/spyware/entry/botnet-domains/dns-security-categories/entry",
+          "meaning": "DNS Security categories in anti-spyware profiles"
+        }
+      ],
+      "health": [
+        "cloud.client.ADNS",
+        "cloud.client.AdnsTelemetry"
+      ],
+      "needs_decryption": false,
+      "min_pan_os": "11.2",
+      "legacy_min_pan_os": "9.0",
+      "legacy_capability": "base DNS Security"
+    },
+    {
+      "id": "strata_logging_service",
+      "slug": "strata_logging_service",
+      "name": "Strata Logging Service",
+      "kind": "",
+      "status": "renamed",
+      "status_note": "Renamed from Logging Service / Cortex Data Lake; the firewall still reports 'Logging Service'. The PAN-CDL-1TB / PAN-LGS-1TB SKUs reached end-of-sale on 8 May 2025 (vendor end-of-sale page); Strata Cloud Manager Pro now includes Strata Logging Service with one-year retention.",
+      "match": [
+        "Logging Service",
+        "Strata Logging Service",
+        "Cortex Data Lake"
+      ],
+      "candidates": [],
+      "covers": [],
+      "requires": [],
+      "adds": "Cloud log storage and forwarding. Other services can depend on this deployment path; Device Security also has Direct to Data Lake options, so a missing local Logging Service row does not establish absence of Device Security.",
+      "page": {
+        "url": "https://docs.paloaltonetworks.com/ngfw/administration/subscriptions/all-subscriptions",
+        "title": "Subscriptions You Can Use With the Firewall (current NGFW admin guide, updated 12 Oct 2026)"
+      },
+      "unlocks": "cloud log storage and the cloud apps that read it",
+      "use": [
+        {
+          "xpath": ".//deviceconfig/setting/logging/logging-service-forwarding/enable",
+          "text": "yes",
+          "meaning": "log forwarding to the Strata Logging Service enabled"
+        }
+      ],
+      "health": [
+        "logging.collector.",
+        "logging.cloud_forwarding"
+      ],
+      "needs_decryption": false
+    },
+    {
+      "id": "globalprotect",
+      "slug": "globalprotect",
+      "name": "GlobalProtect",
+      "kind": "",
+      "status": "current",
+      "status_note": "GlobalProtect NGFW SKUs were replaced by Prisma Agent SKUs. A qualified Gateway / Prisma Access Agent record also includes GlobalProtect entitlement; basic Windows/macOS VPN needs no subscription.",
+      "match": [
+        "GlobalProtect Gateway"
+      ],
+      "candidates": [],
+      "covers": [],
+      "requires": [],
+      "adds": "Basic GlobalProtect remote-access VPN works without any licence. The GlobalProtect Gateway licence adds host checks (only letting devices that meet your security requirements reach resources), support for phones, tablets, Chromebooks and Linux, IPv6 on external gateways, clientless browser access and finer split tunnelling by domain or application. It is installed on each firewall that hosts such a gateway.",
+      "page": {
+        "url": "https://docs.paloaltonetworks.com/content/techdocs/en_US/globalprotect/activation-and-onboarding/your-globalprotect-license.html",
+        "title": "Your GlobalProtect License (feature / licence table)"
+      },
+      "unlocks": "GlobalProtect gateway features (HIP checks, mobile, IPv6, split tunnel by app ...)",
+      "use": [
+        {
+          "xpath": ".//hip-profiles/entry",
+          "meaning": "HIP profiles defined"
+        },
+        {
+          "xpath": ".//split-tunneling/include-domains/list/entry",
+          "meaning": "split tunnel by domain"
+        },
+        {
+          "xpath": ".//split-tunneling/exclude-domains/list/entry",
+          "meaning": "split tunnel by domain (exclude)"
+        },
+        {
+          "xpath": ".//split-tunneling/exclude-applications/member",
+          "meaning": "split tunnel by application"
+        }
+      ],
+      "health": [],
+      "needs_decryption": false,
+      "use_note": "the portal and gateways need no licence; mobile and Linux clients are not visible in the configuration"
+    },
+    {
+      "id": "globalprotect_portal_legacy",
+      "slug": "globalprotect_portal__retired_licence",
+      "name": "GlobalProtect Portal (retired licence)",
+      "kind": "retired",
+      "status": "retired",
+      "status_note": "",
+      "match": [
+        "GlobalProtect Portal"
+      ],
+      "candidates": [],
+      "covers": [],
+      "requires": [],
+      "adds": "This is an old licence that Palo Alto Networks retired with PAN-OS 7.0. If it still appears on the firewall it has no effect and can be ignored; the GlobalProtect portal itself is free.",
+      "page": {
+        "url": "",
+        "title": "Captured licence identifier"
+      },
+      "unlocks": "",
+      "use": [],
+      "health": [],
+      "needs_decryption": false
+    },
+    {
+      "id": "sd_wan",
+      "slug": "sd_wan",
+      "name": "SD-WAN",
+      "kind": "",
+      "status": "renamed",
+      "status_note": "Traditional PAN-OS SD-WAN SKU end-of-sale 21 Feb 2025; only Advanced PAN-OS SD-WAN is sold; the subscription is not end-of-life (vendor end-of-sale page). The firewall still reports the feature as 'SD WAN' (string for the Advanced SKU not confirmed).",
+      "match": [
+        "SD WAN",
+        "SD-WAN"
+      ],
+      "candidates": [
+        "Advanced SD-WAN"
+      ],
+      "covers": [],
+      "requires": [],
+      "adds": "The SD-WAN licence lets the firewall steer each application over the best of several internet or WAN links, measuring latency, jitter and packet loss and failing over when a link degrades. Combined with Panorama or Strata Cloud Manager it can build the site-to-site VPN mesh automatically. It is licensed per firewall.",
+      "page": {
+        "url": "https://www.paloaltonetworks.com/network-security/sd-wan-subscription",
+        "title": "SD-WAN for NGFW (product page)"
+      },
+      "unlocks": "SD-WAN path selection and monitoring",
+      "use": [
+        {
+          "xpath": ".//sdwan-interface-profile/entry",
+          "meaning": "SD-WAN interface profile configured"
+        }
+      ],
+      "health": [],
+      "needs_decryption": false
+    },
+    {
+      "id": "device_security",
+      "slug": "device_security__iot",
+      "name": "Device Security (IoT)",
+      "kind": "",
+      "status": "renamed",
+      "status_note": "IoT Security SKUs end-of-sale 1 Nov 2025, replaced by Device Security (vendor end-of-sale page); Device Security was introduced 14 Aug 2025.",
+      "match": [
+        "IoT Security",
+        "Device Security",
+        "IoT Security, Does not Require Data Lake",
+        "IoT Trial"
+      ],
+      "candidates": [],
+      "covers": [],
+      "requires": [],
+      "adds": "Device discovery, risk and policy services. Enterprise, Medical and OT licences are per firewall; Device Security X is per device. Direct to Data Lake options do not universally require a local Logging Service licence.",
+      "page": {
+        "url": "https://docs.paloaltonetworks.com/iot/activation-and-onboarding/licenses-and-activation-for-iot-security",
+        "title": "Device Security licences"
+      },
+      "unlocks": "device identification and IoT risk",
+      "use": [],
+      "health": [],
+      "needs_decryption": false,
+      "use_note": "Tenant activation, device visibility and policy use cannot be established from this licence row."
+    },
+    {
+      "id": "enterprise_dlp",
+      "slug": "enterprise_dlp",
+      "name": "Enterprise Data Loss Prevention (Enterprise DLP)",
+      "kind": "",
+      "status": "current",
+      "status_note": "",
+      "match": [
+        "DLP",
+        "Enterprise DLP",
+        "Enterprise Data Loss Prevention",
+        "Enterprise DLP Standalone"
+      ],
+      "candidates": [
+        "Data Loss Prevention"
+      ],
+      "covers": [
+        "dlp_genai"
+      ],
+      "requires": [],
+      "adds": "Enterprise DLP lets the firewall check uploads and other traffic for sensitive data (such as personal ID numbers, financial records or documents you fingerprint) using Palo Alto Networks' cloud classification, and alert or block when it leaves the organisation. Without it the firewall can still match simple built-in and custom patterns locally, but with far less accuracy.",
+      "page": {
+        "url": "https://docs.paloaltonetworks.com/enterprise-dlp/activation-and-onboarding/enterprise-dlp-licenses",
+        "title": "Enterprise DLP licences"
+      },
+      "unlocks": "inline data loss prevention in the cloud",
+      "use": [],
+      "health": [
+        "cloud.client.WifUpload"
+      ],
+      "needs_decryption": true,
+      "use_note": "A DLP cloud connection alone does not prove data-profile attachment, channel coverage or successful enforcement."
+    },
+    {
+      "id": "saas_security_inline",
+      "slug": "saas_security_inline__app_id_cloud_engine",
+      "name": "SaaS Security Inline (includes App-ID Cloud Engine)",
+      "kind": "",
+      "status": "current",
+      "status_note": "",
+      "match": [
+        "SaaS Security Inline",
+        "SaaS Inline",
+        "SaaS Inline Security"
+      ],
+      "candidates": [
+        "SaaS Security"
+      ],
+      "covers": [],
+      "requires": [
+        [
+          "strata_logging_service"
+        ]
+      ],
+      "adds": "SaaS Security Inline shows which cloud (SaaS) applications people use and how risky they are, and lets the firewall download identifiers for thousands of extra SaaS applications so they can be allowed or blocked by name instead of being lumped together as generic web traffic. It needs the cloud logging service to work.",
+      "page": {
+        "url": "https://docs.paloaltonetworks.com/ngfw/administration/app-id/cloud-based-app-id-service",
+        "title": "App-ID Cloud Engine (NGFW admin guide)"
+      },
+      "unlocks": "cloud-delivered App-IDs for SaaS applications",
+      "use": [],
+      "health": [
+        "cloud.client.WifUpload"
+      ],
+      "needs_decryption": false,
+      "use_note": "SaaS policy attachment and App-ID Cloud Engine use are not proven by a shared cloud connection."
+    },
+    {
+      "id": "ai_access_security",
+      "slug": "ai_access_security",
+      "name": "AI Access Security",
+      "kind": "",
+      "status": "current",
+      "status_note": "",
+      "match": [
+        "AI Access Security",
+        "AI Access Security for NGFW"
+      ],
+      "candidates": [],
+      "covers": [
+        "dlp_genai"
+      ],
+      "requires": [
+        [
+          "strata_logging_service"
+        ]
+      ],
+      "adds": "Visibility and control for GenAI applications, with DLP restricted to GenAI unless a full Enterprise DLP entitlement is also present. Standalone NGFW support starts at PAN-OS 11.2.2-h1; tenant management, onboarding and deployment prerequisites need separate evidence.",
+      "page": {
+        "url": "https://docs.paloaltonetworks.com/ai-access-security/activation-and-onboarding/ai-access-security-licenses",
+        "title": "AI Access Security licences"
+      },
+      "unlocks": "",
+      "use": [],
+      "health": [],
+      "needs_decryption": false,
+      "min_pan_os": "11.2.2-h1",
+      "use_note": "GenAI traffic, DLP profile attachment, cloud tenant management and enforcement are not established by this TSF."
+    },
+    {
+      "id": "strata_cloud_manager",
+      "slug": "strata_cloud_manager___aiops",
+      "name": "Strata Cloud Manager / AIOps",
+      "kind": "tenant",
+      "status": "renamed",
+      "status_note": "Legacy combined ADEM/AIOps label; this label alone does not establish a current SCM Pro contract.",
+      "match": [
+        "Strata Cloud Manager with ADEM and AIOps"
+      ],
+      "candidates": [],
+      "covers": [
+        "scm_essentials"
+      ],
+      "requires": [],
+      "adds": "Strata Cloud Manager is Palo Alto Networks' cloud console for operating firewalls. The free Essentials tier gives health alerts and best-practice reports from the firewall's telemetry; the Pro tier adds predictive health and capacity analysis, upgrade planning, policy clean-up and compliance reporting, and includes a year of cloud log retention.",
+      "page": {
+        "url": "https://docs.paloaltonetworks.com/strata-cloud-manager/activation-and-onboarding/strata-cloud-manager-licenses-and-support",
+        "title": "Strata Cloud Manager Licenses and Support"
+      },
+      "unlocks": "cloud management, AIOps health and best-practice views, ADEM",
+      "use": [
+        {
+          "xpath": ".//deviceconfig/system/device-telemetry/device-health-performance",
+          "text": "yes",
+          "meaning": "device telemetry (health and performance) enabled in configuration"
+        }
+      ],
+      "health": [],
+      "needs_decryption": false,
+      "note": "A tenant-level service; most of its licences live in the Palo Alto tenant, not on the firewall - a firewall without this row is not proof it is unlicensed.",
+      "visibility": "tenant"
+    },
+    {
+      "id": "cloud_identity_engine",
+      "slug": "cloud_identity_engine",
+      "name": "Cloud Identity Engine",
+      "kind": "free",
+      "status": "current",
+      "status_note": "",
+      "match": [],
+      "candidates": [],
+      "covers": [],
+      "requires": [],
+      "adds": "The Cloud Identity Engine is a free Palo Alto Networks cloud service that keeps the firewall's view of users and groups in sync with your directories (on-premises or cloud) and can handle SAML sign-in. It needs no paid licence on the firewall.",
+      "page": {
+        "url": "https://docs.paloaltonetworks.com/identity/activation-and-onboarding/get-started-with-the-cloud-identity-engine/cloud-identity-engine-licensing",
+        "title": "Cloud Identity Engine Licensing"
+      },
+      "unlocks": "cloud directory sync and user mapping",
+      "use": [],
+      "health": [],
+      "needs_decryption": false
+    },
+    {
+      "id": "web_proxy",
+      "slug": "web_proxy",
+      "name": "Web Proxy",
+      "kind": "free",
+      "status": "current",
+      "status_note": "",
+      "match": [
+        "Web proxy license"
+      ],
+      "candidates": [],
+      "covers": [],
+      "requires": [],
+      "adds": "The web proxy licence lets the firewall act as a web proxy, either one that browsers are pointed at or one that intercepts web traffic transparently, so an older separate proxy server can be retired. It applies the same security inspection as normal firewall traffic. It only matters if you want the proxy function; most firewalls carry the licence unused.",
+      "page": {
+        "url": "https://docs.paloaltonetworks.com/ngfw/administration/set-up-firewalls/web-proxy",
+        "title": "Web Proxy (NGFW administration - licence, platforms)"
+      },
+      "unlocks": "explicit and transparent web proxy on the firewall (PAN-OS 11.0 and later, no-cost licence)",
+      "use": [
+        {
+          "xpath": ".//network/proxy/*",
+          "meaning": "web proxy configured"
+        }
+      ],
+      "health": [],
+      "needs_decryption": false
+    },
+    {
+      "id": "autofocus",
+      "slug": "autofocus",
+      "name": "AutoFocus",
+      "kind": "retired",
+      "status": "retired",
+      "status_note": "End-of-sale 30 Sep 2022 with support for three more years (to 30 Sep 2025); successors named: Cortex XSOAR Threat Intelligence Management or AIOps for NGFW (vendor end-of-sale page and AutoFocus EoS FAQ blog).",
+      "match": [
+        "AutoFocus Device License"
+      ],
+      "candidates": [],
+      "covers": [],
+      "requires": [],
+      "adds": "AutoFocus was Palo Alto Networks' threat-intelligence service. It let analysts see background on an IP address, domain or file straight from the firewall logs. It reached end-of-life on 30 September 2025, so an AutoFocus licence on a firewall no longer adds protection and its absence is not a gap; threat intelligence now comes from other vendor services.",
+      "page": {
+        "url": "https://docs.paloaltonetworks.com/pan-os/10-0/pan-os-admin/threat-prevention/learn-more-about-and-assess-threats/assess-firewall-artifacts-with-autofocus/enable-autofocus-threat-intelligence",
+        "title": "Enable AutoFocus Threat Intelligence (PAN-OS 10.0)"
+      },
+      "unlocks": "",
+      "use": [],
+      "health": [],
+      "needs_decryption": false
+    },
+    {
+      "id": "virtual_systems",
+      "slug": "virtual_systems",
+      "name": "Virtual Systems",
+      "kind": "capacity",
+      "status": "current",
+      "status_note": "",
+      "match": [
+        "Virtual Systems"
+      ],
+      "candidates": [],
+      "covers": [],
+      "requires": [],
+      "adds": "Virtual systems split one physical firewall into several independent logical firewalls, each with its own policies and administrators. Every model includes a base number; this one-time (perpetual) licence adds more.",
+      "page": {
+        "url": "https://www.paloaltonetworks.com/products/product-selection.html",
+        "title": "Compare Firewalls (product selection tool)"
+      },
+      "unlocks": "",
+      "use": [],
+      "health": [],
+      "needs_decryption": false
+    },
+    {
+      "id": "decryption_port_mirror",
+      "slug": "decryption_port_mirror",
+      "name": "Decryption Port Mirror",
+      "kind": "free",
+      "status": "current",
+      "status_note": "",
+      "match": [
+        "Decryption Port Mirror"
+      ],
+      "candidates": [],
+      "covers": [],
+      "requires": [],
+      "adds": "A free licence that lets the firewall send a copy of the traffic it has already decrypted to another security tool, such as a data-loss or intrusion-detection system. It does not add protection by itself and is only needed when such a tool is in use.",
+      "page": {
+        "url": "https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-admin/decryption/configure-decryption-port-mirroring",
+        "title": "Configure Decryption Port Mirroring (PAN-OS 11.1)"
+      },
+      "unlocks": "",
+      "use": [],
+      "health": [],
+      "needs_decryption": false
+    },
+    {
+      "id": "network_packet_broker",
+      "slug": "network_packet_broker__formerly_decryption_broker",
+      "name": "Network Packet Broker (formerly Decryption Broker)",
+      "kind": "free",
+      "status": "renamed",
+      "status_note": "",
+      "match": [
+        "Network Packet Broker",
+        "Decryption Broker",
+        "Packet Broker"
+      ],
+      "candidates": [],
+      "covers": [],
+      "requires": [],
+      "adds": "A free licence that lets the firewall hand selected traffic (decrypted or not) to other security appliances in a chain and take it back afterwards. It is only useful when such appliances exist; it adds no protection on its own.",
+      "page": {
+        "url": "https://docs.paloaltonetworks.com/ngfw/networking/network-packet-broker/prepare-to-deploy-network-packet-broker/prepare-to-deploy-network-packet-broker-pan-os",
+        "title": "Prepare to Deploy Network Packet Broker (PAN-OS)"
+      },
+      "unlocks": "",
+      "use": [],
+      "health": [],
+      "needs_decryption": false
+    },
+    {
+      "id": "advanced_ip_defense",
+      "slug": "advanced_ip_defense",
+      "name": "Advanced IP Defense",
+      "kind": "",
+      "status": "current",
+      "status_note": "",
+      "match": [
+        "Advanced IP Defense"
+      ],
+      "candidates": [],
+      "covers": [],
+      "requires": [],
+      "adds": "Full Advanced IP Defense requires PAN-OS 12.2.3 or later. PAN-OS 11.1 through 12.1 supports an EDL subset on supported platforms. Cloud connectivity is separate from zone-profile enforcement.",
+      "page": {
+        "url": "https://docs.paloaltonetworks.com/advanced-ip-defense/activation-and-onboarding/advanced-ip-defense-licenses",
+        "title": "Advanced IP Defense licences"
+      },
+      "unlocks": "",
+      "use": [],
+      "health": [
+        "cloud.ip_defense"
+      ],
+      "needs_decryption": false,
+      "min_pan_os": "12.2.3",
+      "legacy_min_pan_os": "11.1.0",
+      "use_note": "Zone attachment and policy enforcement are not proven by cloud connectivity."
+    },
+    {
+      "id": "vm_capacity",
+      "slug": "vm_capacity",
+      "name": "VM-Series capacity licence (PA-VM)",
+      "kind": "capacity",
+      "status": "current",
+      "status_note": "PA-VM is a capacity feature label, not proof of fixed-model licensing or retirement. The legacy fixed-model notice excludes marketplace/CSSP PAYG; current docs also describe capacity renewals. See the separate platform/capacity evidence.",
+      "match": [
+        "PA-VM"
+      ],
+      "candidates": [],
+      "covers": [],
+      "requires": [],
+      "adds": "VM-Series capacity entitlement. The recorded term applies to this capacity row only, independently of support and security subscriptions. Runtime model, flexible vCPU form, purchase-channel evidence and legacy lifecycle applicability are assessed separately.",
+      "page": {
+        "url": "https://docs.paloaltonetworks.com/vm-series/activation-and-onboarding/vm-series-firewall-licensing",
+        "title": "VM-Series licensing models"
+      },
+      "unlocks": "",
+      "use": [],
+      "health": [],
+      "needs_decryption": false
+    },
+    {
+      "id": "support_standard",
+      "slug": "support_entitlement",
+      "name": "Standard support",
+      "kind": "support",
+      "status": "current",
+      "status_note": "",
+      "match": [
+        "Standard"
+      ],
+      "candidates": [],
+      "covers": [],
+      "requires": [],
+      "adds": "Standard support keeps the firewall entitled to software updates and new App-ID content and gives online access to Palo Alto Networks support during business hours. Failed hardware is repaired or replaced after it is returned, so there is no advance replacement unit.",
+      "page": {
+        "url": "https://www.paloaltonetworks.com/services/support/customer-support-plan",
+        "title": "Customer Support Plan"
+      },
+      "unlocks": "",
+      "use": [],
+      "health": [],
+      "needs_decryption": false
+    },
+    {
+      "id": "support_premium",
+      "slug": "support_entitlement",
+      "name": "Premium support",
+      "kind": "support",
+      "status": "current",
+      "status_note": "",
+      "match": [
+        "Premium"
+      ],
+      "candidates": [],
+      "covers": [],
+      "requires": [],
+      "adds": "A support contract is what lets the firewall download new PAN-OS software releases, including security fixes for newly disclosed vulnerabilities, and new application identification (App-ID) content. Premium support adds 24x7 phone access to Palo Alto Networks engineers and next-business-day advance replacement of failed hardware. Without valid support the firewall keeps running on what it already has, but it can no longer be patched or receive new application signatures.",
+      "page": {
+        "url": "https://www.paloaltonetworks.com/services/support/customer-support-plan",
+        "title": "Customer Support Plan"
+      },
+      "unlocks": "",
+      "use": [],
+      "health": [],
+      "needs_decryption": false
+    },
+    {
+      "id": "support_platinum",
+      "slug": "support_entitlement",
+      "name": "Platinum support",
+      "kind": "support",
+      "status": "current",
+      "status_note": "",
+      "match": [
+        "Platinum",
+        "Platinum Support"
+      ],
+      "candidates": [],
+      "covers": [],
+      "requires": [],
+      "adds": "Platinum is Palo Alto Networks' highest standard support tier: in addition to software updates and 24x7 phone support it gives the fastest response targets, senior engineers and, where eligible, 4-hour hardware replacement. It matters most for firewalls whose outage stops the business.",
+      "page": {
+        "url": "https://www.paloaltonetworks.com/services/solution-assurance/platinum-support",
+        "title": "Platinum Support"
+      },
+      "unlocks": "",
+      "use": [],
+      "health": [],
+      "needs_decryption": false
+    },
+    {
+      "id": "support_premium_partner",
+      "slug": "support_entitlement",
+      "name": "Premium Partner support",
+      "kind": "support",
+      "status": "current",
+      "status_note": "",
+      "match": [
+        "Premium Partner"
+      ],
+      "candidates": [],
+      "covers": [],
+      "requires": [],
+      "adds": "This is Premium-level support bought through a Palo Alto Networks Authorized Support Center: the partner is the first point of contact and escalates to Palo Alto Networks when needed. For the firewall it is a valid support contract, so software updates and new App-ID content remain available while it is current.",
+      "page": {
+        "url": "https://www.paloaltonetworks.com/services/support/customer-support-plan",
+        "title": "Customer Support Plan"
+      },
+      "unlocks": "",
+      "use": [],
+      "health": [],
+      "needs_decryption": false
+    },
+    {
+      "id": "software_warranty",
+      "slug": "software_warranty",
+      "name": "Software warranty",
+      "kind": "warranty",
+      "status": "current",
+      "status_note": "",
+      "match": [
+        "Software warranty"
+      ],
+      "candidates": [],
+      "covers": [],
+      "requires": [],
+      "adds": "Every new firewall includes a 90-day software warranty that allows software updates until a support contract takes over. Once a support contract is active, an expired warranty line in the licence list is normal and has no effect on protection.",
+      "page": {
+        "url": "https://www.paloaltonetworks.com/services/support/product-warranty",
+        "title": "Product Warranty"
+      },
+      "unlocks": "the software warranty that comes with a new firewall; the support contract replaces it",
+      "use": [],
+      "health": [],
+      "needs_decryption": false
+    },
+    {
+      "id": "prisma_access_agent",
+      "slug": "prisma_access_agent",
+      "name": "Prisma Agent for NGFW",
+      "kind": "",
+      "status": "current",
+      "status_note": "",
+      "match": [
+        "Prisma Access Agent",
+        "Prisma Agent for NGFW"
+      ],
+      "candidates": [],
+      "covers": [
+        "globalprotect",
+        "scm_essentials"
+      ],
+      "requires": [],
+      "adds": "Replaces the GlobalProtect Gateway licence and entitles both GlobalProtect and Prisma Agent. Gateway heading requires the documented Prisma Access Agent description. Client usage and successful VPN sessions are not proven by the licence.",
+      "page": {
+        "url": "https://docs.paloaltonetworks.com/prisma-agent/administration/license-and-activation/ngfw-support-for-prisma-agent/your-prisma-agent-license-for-ngfw-deployments",
+        "title": "Prisma Agent for NGFW licensing"
+      },
+      "unlocks": "",
+      "use": [],
+      "health": [],
+      "needs_decryption": false,
+      "use_note": "Prisma Agent endpoint deployment and sessions are not visible in this TSF."
+    },
+    {
+      "id": "advanced_sd_wan",
+      "slug": "advanced_sd_wan",
+      "name": "Advanced SD-WAN",
+      "kind": "",
+      "status": "current",
+      "status_note": "",
+      "match": [
+        "Advanced SD-WAN"
+      ],
+      "candidates": [],
+      "covers": [
+        "sd_wan"
+      ],
+      "requires": [],
+      "adds": "Includes PAN-OS SD-WAN; operational path quality and tunnel health need separate evidence.",
+      "page": {
+        "url": "https://docs.paloaltonetworks.com/sd-wan/activation-and-onboarding/activate-your-sd-wan-license",
+        "title": "Advanced SD-WAN licensing"
+      },
+      "unlocks": "",
+      "use": [],
+      "health": [],
+      "needs_decryption": false
+    },
+    {
+      "id": "device_security_enterprise",
+      "slug": "device_security_enterprise",
+      "name": "Enterprise Device Security",
+      "kind": "",
+      "status": "current",
+      "status_note": "",
+      "match": [
+        "Enterprise Device Security",
+        "Enterprise IoT Security"
+      ],
+      "candidates": [],
+      "covers": [
+        "device_security"
+      ],
+      "requires": [],
+      "adds": "Documented Device Security variant. Tenant activation, data-delivery option and monitored devices require separate evidence.",
+      "page": {
+        "url": "https://docs.paloaltonetworks.com/iot/activation-and-onboarding/licenses-and-activation-for-iot-security",
+        "title": "Enterprise Device Security licensing"
+      },
+      "unlocks": "",
+      "use": [],
+      "health": [],
+      "needs_decryption": false
+    },
+    {
+      "id": "device_security_medical",
+      "slug": "device_security_medical",
+      "name": "Medical Device Security",
+      "kind": "",
+      "status": "current",
+      "status_note": "",
+      "match": [
+        "Medical Device Security",
+        "Medical IoT Security"
+      ],
+      "candidates": [],
+      "covers": [
+        "device_security"
+      ],
+      "requires": [],
+      "adds": "Documented Device Security variant. Tenant activation, data-delivery option and monitored devices require separate evidence.",
+      "page": {
+        "url": "https://docs.paloaltonetworks.com/iot/activation-and-onboarding/licenses-and-activation-for-iot-security",
+        "title": "Medical Device Security licensing"
+      },
+      "unlocks": "",
+      "use": [],
+      "health": [],
+      "needs_decryption": false
+    },
+    {
+      "id": "device_security_ot",
+      "slug": "device_security_ot",
+      "name": "OT Device Security",
+      "kind": "",
+      "status": "current",
+      "status_note": "",
+      "match": [
+        "OT Device Security",
+        "Industrial IoT Security",
+        "OT IoT Security"
+      ],
+      "candidates": [],
+      "covers": [
+        "device_security"
+      ],
+      "requires": [],
+      "adds": "Documented Device Security variant. Tenant activation, data-delivery option and monitored devices require separate evidence.",
+      "page": {
+        "url": "https://docs.paloaltonetworks.com/iot/activation-and-onboarding/licenses-and-activation-for-iot-security",
+        "title": "OT Device Security licensing"
+      },
+      "unlocks": "",
+      "use": [],
+      "health": [],
+      "needs_decryption": false
+    },
+    {
+      "id": "device_security_x",
+      "slug": "device_security_x",
+      "name": "Device Security X",
+      "kind": "",
+      "status": "current",
+      "status_note": "",
+      "match": [
+        "Device Security X"
+      ],
+      "candidates": [],
+      "covers": [
+        "device_security"
+      ],
+      "requires": [],
+      "adds": "Documented Device Security variant. Tenant activation, data-delivery option and monitored devices require separate evidence.",
+      "page": {
+        "url": "https://docs.paloaltonetworks.com/iot/activation-and-onboarding/licenses-and-activation-for-iot-security",
+        "title": "Device Security X licensing"
+      },
+      "unlocks": "",
+      "use": [],
+      "health": [],
+      "needs_decryption": false
+    },
+    {
+      "id": "dlp_genai",
+      "slug": "dlp_genai",
+      "name": "DLP for GenAI applications",
+      "kind": "capability",
+      "status": "current",
+      "status_note": "",
+      "match": [],
+      "candidates": [],
+      "covers": [],
+      "requires": [],
+      "adds": "Restricted DLP scope included with AI Access Security. This does not grant full Enterprise DLP for non-GenAI applications.",
+      "page": {
+        "url": "https://docs.paloaltonetworks.com/enterprise-dlp/activation-and-onboarding/enterprise-dlp-licenses",
+        "title": "DLP for GenAI applications licensing"
+      },
+      "unlocks": "",
+      "use": [],
+      "health": [],
+      "needs_decryption": false
+    },
+    {
+      "id": "dlp_saas_api",
+      "slug": "dlp_saas_api",
+      "name": "DLP for SaaS API",
+      "kind": "capability",
+      "status": "current",
+      "status_note": "",
+      "match": [],
+      "candidates": [],
+      "covers": [],
+      "requires": [],
+      "adds": "Data Security / SaaS API scope only. Does not establish full NGFW inline Enterprise DLP entitlement.",
+      "page": {
+        "url": "https://docs.paloaltonetworks.com/enterprise-dlp/activation-and-onboarding/enterprise-dlp-licenses",
+        "title": "DLP for SaaS API licensing"
+      },
+      "unlocks": "",
+      "use": [],
+      "health": [],
+      "needs_decryption": false
+    },
+    {
+      "id": "data_security",
+      "slug": "data_security",
+      "name": "Data Security (SaaS Security API)",
+      "kind": "tenant",
+      "status": "current",
+      "status_note": "",
+      "match": [
+        "Data Security",
+        "SaaS Security API"
+      ],
+      "candidates": [],
+      "covers": [
+        "dlp_saas_api",
+        "saas_security_inline"
+      ],
+      "requires": [],
+      "adds": "SaaS API data-security scope. A cloud contract does not establish NGFW-wide DLP inspection. Includes SaaS Security Inline entitlement; its deployment prerequisites remain separate.",
+      "page": {
+        "url": "https://docs.paloaltonetworks.com/enterprise-dlp/activation-and-onboarding/enterprise-dlp-licenses",
+        "title": "Data Security (SaaS Security API) licensing"
+      },
+      "unlocks": "",
+      "use": [],
+      "health": [],
+      "needs_decryption": false
+    },
+    {
+      "id": "casb_x",
+      "slug": "casb_x",
+      "name": "CASB-X",
+      "kind": "bundle",
+      "status": "current",
+      "status_note": "",
+      "match": [
+        "CASB-X"
+      ],
+      "candidates": [],
+      "covers": [
+        "ai_access_security",
+        "enterprise_dlp",
+        "saas_security_inline",
+        "data_security",
+        "sspm",
+        "behavior_threats",
+        "saas_agent_security",
+        "email_dlp",
+        "endpoint_dlp"
+      ],
+      "requires": [],
+      "adds": "Documented CASB bundle inclusions. Channel activation, enforcement point, tenant scope and prerequisites remain separate from entitlement.",
+      "page": {
+        "url": "https://docs.paloaltonetworks.com/enterprise-dlp/activation-and-onboarding/enterprise-dlp-licenses",
+        "title": "CASB-X licensing"
+      },
+      "unlocks": "",
+      "use": [],
+      "health": [],
+      "needs_decryption": false,
+      "deployment_scope": "NGFW / cloud deployment prerequisites unverified"
+    },
+    {
+      "id": "casb_pa",
+      "slug": "casb_pa",
+      "name": "CASB-PA",
+      "kind": "bundle",
+      "status": "current",
+      "status_note": "",
+      "match": [
+        "CASB-PA"
+      ],
+      "candidates": [],
+      "covers": [
+        "ai_access_security",
+        "enterprise_dlp",
+        "saas_security_inline",
+        "data_security",
+        "email_dlp",
+        "endpoint_dlp"
+      ],
+      "requires": [],
+      "adds": "Documented CASB bundle inclusions. Channel activation, enforcement point, tenant scope and prerequisites remain separate from entitlement.",
+      "page": {
+        "url": "https://docs.paloaltonetworks.com/enterprise-dlp/activation-and-onboarding/enterprise-dlp-licenses",
+        "title": "CASB-PA licensing"
+      },
+      "unlocks": "",
+      "use": [],
+      "health": [],
+      "needs_decryption": false,
+      "deployment_scope": "Prisma Access tenant; NGFW applicability unverified"
+    },
+    {
+      "id": "scm_essentials",
+      "slug": "scm_essentials",
+      "name": "Strata Cloud Manager Essentials",
+      "kind": "tenant",
+      "status": "current",
+      "status_note": "",
+      "match": [
+        "Strata Cloud Manager Essentials"
+      ],
+      "candidates": [],
+      "covers": [],
+      "requires": [],
+      "adds": "Included Essentials tier. A local TSF may not contain the tenant entitlement or association.",
+      "page": {
+        "url": "https://docs.paloaltonetworks.com/strata-cloud-manager/activation-and-onboarding/strata-cloud-manager-licenses-and-support",
+        "title": "Strata Cloud Manager Essentials licensing"
+      },
+      "unlocks": "",
+      "use": [],
+      "health": [],
+      "needs_decryption": false,
+      "visibility": "tenant"
+    },
+    {
+      "id": "scm_pro",
+      "slug": "scm_pro",
+      "name": "Strata Cloud Manager Pro",
+      "kind": "tenant",
+      "status": "current",
+      "status_note": "",
+      "match": [
+        "Strata Cloud Manager Pro"
+      ],
+      "candidates": [],
+      "covers": [
+        "scm_essentials",
+        "strata_logging_service"
+      ],
+      "requires": [],
+      "adds": "Includes Essentials and Strata Logging Service with one-year retention. Tenant association and delivery remain unverified.",
+      "page": {
+        "url": "https://docs.paloaltonetworks.com/strata-cloud-manager/activation-and-onboarding/strata-cloud-manager-licenses-and-support",
+        "title": "Strata Cloud Manager Pro licensing"
+      },
+      "unlocks": "",
+      "use": [],
+      "health": [],
+      "needs_decryption": false,
+      "visibility": "tenant"
+    },
+    {
+      "id": "aiops_premium",
+      "slug": "aiops_premium",
+      "name": "AIOps for NGFW Premium",
+      "kind": "tenant",
+      "status": "current",
+      "status_note": "Legacy offer migrated to SCM Pro; a legacy row alone does not prove a current Pro contract.",
+      "match": [
+        "AIOps for NGFW Premium",
+        "AIOps for NGFW (Premium)"
+      ],
+      "candidates": [],
+      "covers": [],
+      "requires": [],
+      "adds": "",
+      "page": {
+        "url": "https://docs.paloaltonetworks.com/strata-cloud-manager/activation-and-onboarding/strata-cloud-manager-licenses-and-support",
+        "title": "AIOps for NGFW Premium licensing"
+      },
+      "unlocks": "",
+      "use": [],
+      "health": [],
+      "needs_decryption": false,
+      "visibility": "tenant"
+    },
+    {
+      "id": "enterprise_support_pro",
+      "slug": "enterprise_support_pro",
+      "name": "Enterprise Support Agreement Pro",
+      "kind": "support",
+      "status": "current",
+      "status_note": "",
+      "match": [
+        "Enterprise Support Agreement Pro",
+        "ESA Pro"
+      ],
+      "candidates": [],
+      "covers": [],
+      "requires": [],
+      "adds": "Enterprise support offer. SCM entitlement and device/tenant association must be checked separately; a general ESA label does not prove the Pro tier.",
+      "page": {
+        "url": "https://www.paloaltonetworks.com/services/support/end-of-life-announcements/end-of-sale",
+        "title": "Enterprise Support Agreement Pro licensing"
+      },
+      "unlocks": "",
+      "use": [],
+      "health": [],
+      "needs_decryption": false
+    },
+    {
+      "id": "vm_flex",
+      "slug": "vm_flex",
+      "name": "VM-Series Software NGFW Credits (VM Flex)",
+      "kind": "capacity",
+      "status": "current",
+      "status_note": "",
+      "match": [
+        "VM Flex",
+        "VM-Flex",
+        "Software NGFW Credits"
+      ],
+      "candidates": [],
+      "covers": [],
+      "requires": [],
+      "adds": "Software-credit licensing model. Does not grant all security subscriptions. Credit balance, consumption, selected deployment services and PAYG/BYOL contract terms are not established by this TSF.",
+      "page": {
+        "url": "https://docs.paloaltonetworks.com/vm-series/activation-and-onboarding/vm-series-firewall-licensing",
+        "title": "VM-Series Software NGFW Credits (VM Flex) licensing"
+      },
+      "unlocks": "",
+      "use": [],
+      "health": [],
+      "needs_decryption": false,
+      "visibility": "tenant",
+      "unknown_grant_scope": true
+    },
+    {
+      "id": "ela",
+      "slug": "ela",
+      "name": "Enterprise License Agreement",
+      "kind": "tenant",
+      "status": "current",
+      "status_note": "",
+      "match": [
+        "Enterprise License Agreement",
+        "ELA",
+        "ELA1",
+        "ELA 1"
+      ],
+      "candidates": [],
+      "covers": [],
+      "requires": [],
+      "adds": "Agreement tier, device allocation and included services require contract evidence. A generic ELA row grants no assumed subscription set.",
+      "page": {
+        "url": "",
+        "title": "Captured licence identifier"
+      },
+      "unlocks": "",
+      "use": [],
+      "health": [],
+      "needs_decryption": false,
+      "visibility": "tenant",
+      "unknown_grant_scope": true
+    },
+    {
+      "id": "ela8",
+      "slug": "ela8",
+      "name": "ELA8",
+      "kind": "bundle",
+      "status": "current",
+      "status_note": "",
+      "match": [
+        "ELA8",
+        "ELA 8"
+      ],
+      "candidates": [],
+      "covers": [
+        "advanced_ip_defense",
+        "prisma_access_agent"
+      ],
+      "requires": [],
+      "adds": "Documented Advanced IP Defense inclusion and Prisma Agent ELA entitlement. Other ELA inclusions require contract/allocation evidence; ATP Plus requires its add-on.",
+      "page": {
+        "url": "https://docs.paloaltonetworks.com/advanced-ip-defense/activation-and-onboarding/advanced-ip-defense-licenses",
+        "title": "ELA8 licensing"
+      },
+      "unlocks": "",
+      "use": [],
+      "health": [],
+      "needs_decryption": false
+    },
+    {
+      "id": "precision_ai_legacy",
+      "slug": "precision_ai_legacy",
+      "name": "Precision AI Network Security Bundle",
+      "kind": "bundle",
+      "status": "current",
+      "status_note": "",
+      "match": [
+        "Precision AI Network Security Bundle"
+      ],
+      "candidates": [],
+      "covers": [
+        "advanced_threat_prevention",
+        "advanced_wildfire",
+        "advanced_url_filtering",
+        "advanced_dns_security",
+        "advanced_sd_wan"
+      ],
+      "requires": [],
+      "adds": "Legacy bundle. Does not infer Device Security from the newer Pro bundle, or ATP Plus without its add-on.",
+      "page": {
+        "url": "https://www.paloaltonetworks.com/services/support/end-of-life-announcements/end-of-sale",
+        "title": "Precision AI Network Security Bundle licensing"
+      },
+      "unlocks": "",
+      "use": [],
+      "health": [],
+      "needs_decryption": false
+    },
+    {
+      "id": "precision_ai_pro",
+      "slug": "precision_ai_pro",
+      "name": "Precision AI Pro Bundle",
+      "kind": "bundle",
+      "status": "current",
+      "status_note": "",
+      "match": [
+        "Precision AI Pro",
+        "Precision AI Pro Bundle"
+      ],
+      "candidates": [],
+      "covers": [
+        "advanced_threat_prevention",
+        "advanced_wildfire",
+        "advanced_url_filtering",
+        "advanced_dns_security",
+        "advanced_sd_wan",
+        "device_security"
+      ],
+      "requires": [],
+      "adds": "Includes ATP, Advanced WildFire, Advanced URL Filtering, Advanced DNS Security, Advanced SD-WAN and Device Security. ATP Plus is a separate add-on.",
+      "page": {
+        "url": "https://www.paloaltonetworks.com/resources/datasheets/precision-ai-network-security-bundle",
+        "title": "Precision AI Pro Bundle licensing"
+      },
+      "unlocks": "",
+      "use": [],
+      "health": [],
+      "needs_decryption": false
+    },
+    {
+      "id": "precision_ai_enterprise",
+      "slug": "precision_ai_enterprise",
+      "name": "Precision AI Enterprise Bundle",
+      "kind": "bundle",
+      "status": "current",
+      "status_note": "",
+      "match": [
+        "Precision AI Enterprise",
+        "Precision AI Enterprise Bundle"
+      ],
+      "candidates": [],
+      "covers": [
+        "precision_ai_pro",
+        "advanced_ip_defense"
+      ],
+      "requires": [],
+      "adds": "Includes Precision AI Pro and Advanced IP Defense. Do not infer this bundle merely from installed component licences.",
+      "page": {
+        "url": "https://docs.paloaltonetworks.com/advanced-ip-defense/activation-and-onboarding/advanced-ip-defense-licenses",
+        "title": "Precision AI Enterprise Bundle licensing"
+      },
+      "unlocks": "",
+      "use": [],
+      "health": [],
+      "needs_decryption": false
+    },
+    {
+      "id": "sspm",
+      "slug": "sspm",
+      "name": "SaaS Security Posture Management",
+      "kind": "tenant",
+      "status": "current",
+      "status_note": "",
+      "match": [
+        "SaaS Security Posture Management",
+        "SSPM"
+      ],
+      "candidates": [],
+      "covers": [],
+      "requires": [],
+      "adds": "SaaS tenant posture assessment; tenant association and monitored applications are unverified.",
+      "page": {
+        "url": "https://docs.paloaltonetworks.com/saas-security/activation-and-onboarding/activate-casb-x",
+        "title": "SaaS Security Posture Management licensing"
+      },
+      "unlocks": "",
+      "use": [],
+      "health": [],
+      "needs_decryption": false,
+      "visibility": "tenant",
+      "use_note": "SaaS tenant posture assessment; tenant association and monitored applications are unverified."
+    },
+    {
+      "id": "behavior_threats",
+      "slug": "behavior_threats",
+      "name": "Behavior Threats",
+      "kind": "tenant",
+      "status": "current",
+      "status_note": "",
+      "match": [
+        "Behavior Threats"
+      ],
+      "candidates": [],
+      "covers": [],
+      "requires": [],
+      "adds": "SaaS tenant behavior detections; tenant activation and observed alerts are unverified.",
+      "page": {
+        "url": "https://docs.paloaltonetworks.com/saas-security/activation-and-onboarding/activate-casb-x",
+        "title": "Behavior Threats licensing"
+      },
+      "unlocks": "",
+      "use": [],
+      "health": [],
+      "needs_decryption": false,
+      "visibility": "tenant",
+      "use_note": "SaaS tenant behavior detections; tenant activation and observed alerts are unverified."
+    },
+    {
+      "id": "saas_agent_security",
+      "slug": "saas_agent_security",
+      "name": "SaaS Agent Security",
+      "kind": "tenant",
+      "status": "current",
+      "status_note": "",
+      "match": [
+        "SaaS Agent Security"
+      ],
+      "candidates": [],
+      "covers": [],
+      "requires": [],
+      "adds": "SaaS agent security scope; tenant activation and enforcement are unverified.",
+      "page": {
+        "url": "https://docs.paloaltonetworks.com/saas-security/activation-and-onboarding/activate-casb-x",
+        "title": "SaaS Agent Security licensing"
+      },
+      "unlocks": "",
+      "use": [],
+      "health": [],
+      "needs_decryption": false,
+      "visibility": "tenant",
+      "use_note": "SaaS agent security scope; tenant activation and enforcement are unverified."
+    },
+    {
+      "id": "email_dlp",
+      "slug": "email_dlp",
+      "name": "Email DLP",
+      "kind": "tenant",
+      "status": "current",
+      "status_note": "",
+      "match": [
+        "Email DLP"
+      ],
+      "candidates": [],
+      "covers": [],
+      "requires": [
+        [
+          "data_security",
+          "casb_x",
+          "casb_pa"
+        ]
+      ],
+      "adds": "Outbound email inspection; Data Security or a CASB bundle and channel activation are required. A local TSF does not establish email enforcement.",
+      "page": {
+        "url": "https://docs.paloaltonetworks.com/enterprise-dlp/activation-and-onboarding/enterprise-dlp-licenses",
+        "title": "Email DLP licensing"
+      },
+      "unlocks": "",
+      "use": [],
+      "health": [],
+      "needs_decryption": false,
+      "visibility": "tenant",
+      "use_note": "Outbound email inspection; Data Security or a CASB bundle and channel activation are required. A local TSF does not establish email enforcement."
+    },
+    {
+      "id": "endpoint_dlp",
+      "slug": "endpoint_dlp",
+      "name": "Endpoint DLP",
+      "kind": "tenant",
+      "status": "current",
+      "status_note": "",
+      "match": [
+        "Endpoint DLP"
+      ],
+      "candidates": [],
+      "covers": [],
+      "requires": [],
+      "adds": "Endpoint DLP requires Prisma Access and endpoint/agent deployment. NGFW licence inventory does not prove those prerequisites.",
+      "page": {
+        "url": "https://docs.paloaltonetworks.com/enterprise-dlp/activation-and-onboarding/enterprise-dlp-licenses",
+        "title": "Endpoint DLP licensing"
+      },
+      "unlocks": "",
+      "use": [],
+      "health": [],
+      "needs_decryption": false,
+      "visibility": "tenant",
+      "use_note": "Endpoint DLP requires Prisma Access and endpoint/agent deployment. NGFW licence inventory does not prove those prerequisites."
+    },
+    {
+      "id": "core_security_bundle",
+      "slug": "core_security_bundle",
+      "name": "Core Security Bundle",
+      "kind": "bundle",
+      "status": "current",
+      "status_note": "",
+      "match": [
+        "Core Security Bundle"
+      ],
+      "candidates": [],
+      "covers": [],
+      "requires": [],
+      "adds": "Explicit bundle record only. Verify exact contracted components and allocation; ATP Plus requires an add-on and is not inferred.",
+      "page": {
+        "url": "https://docs.paloaltonetworks.com/advanced-threat-prevention/activation-and-onboarding/threat-prevention-license-options",
+        "title": "Advanced Threat Prevention licence options"
+      },
+      "unlocks": "",
+      "use": [],
+      "health": [],
+      "needs_decryption": false,
+      "visibility": "tenant",
+      "unknown_grant_scope": true
+    },
+    {
+      "id": "panorama_device_management",
+      "slug": "panorama_device_management",
+      "name": "Panorama device management capacity",
+      "kind": "capacity",
+      "status": "current",
+      "status_note": "Management-appliance capacity; does not grant firewall subscriptions or establish NGFW health applicability.",
+      "match": [
+        "Device Management License"
+      ],
+      "candidates": [],
+      "covers": [],
+      "requires": [],
+      "adds": "Panorama device-management capacity. Preserve the captured licensed-device-capacity field separately from the description; historic descriptions can differ from supported capacity for a release.",
+      "page": {
+        "url": "https://knowledgebase.paloaltonetworks.com/KCSArticleDetail?id=kA10g000000boF1CAI&lang=en_US",
+        "title": "Panorama device-management licence evidence"
+      },
+      "unlocks": "",
+      "use": [],
+      "health": [],
+      "needs_decryption": false
+    },
+    {
+      "id": "url_filtering_surf_control_legacy",
+      "slug": "url_filtering_surf_control_legacy",
+      "name": "Surf Control URL Filtering (legacy)",
+      "kind": "capability",
+      "status": "legacy identifier",
+      "status_note": "Legacy Surf Control licence identity, retained separately from PAN-DB and Advanced URL Filtering.",
+      "match": [
+        "URL Filtering",
+        "Surf Control URL Filtering"
+      ],
+      "candidates": [],
+      "covers": [],
+      "requires": [],
+      "adds": "Legacy Surf Control licence identity, retained separately from PAN-DB and Advanced URL Filtering.",
+      "page": {
+        "url": "",
+        "title": "Captured licence identifier"
+      },
+      "unlocks": "",
+      "use": [],
+      "health": [],
+      "needs_decryption": false,
+      "use_note": "Configuration and operation are assessed separately from this licence identity."
+    },
+    {
+      "id": "iot_x_legacy",
+      "slug": "iot_x_legacy",
+      "name": "IoT-X device licence",
+      "kind": "capability",
+      "status": "legacy identifier",
+      "status_note": "Captured IoT-X licence identity. It is assessed separately from the Device Security X product tier.",
+      "match": [
+        "IOT-X device license"
+      ],
+      "candidates": [],
+      "covers": [],
+      "requires": [],
+      "adds": "Captured IoT-X licence identity. It is assessed separately from the Device Security X product tier.",
+      "page": {
+        "url": "",
+        "title": "Captured licence identifier"
+      },
+      "unlocks": "",
+      "use": [],
+      "health": [],
+      "needs_decryption": false,
+      "use_note": "Configuration and operation are assessed separately from this licence identity."
+    }
+  ],
+  "gates": {
+    "content.threats": {
+      "needs": [
+        "threat_prevention"
+      ],
+      "note": "Applications and Threats content needs Threat Prevention for the threat signatures."
+    },
+    "content.antivirus": {
+      "needs": [
+        "threat_prevention"
+      ],
+      "note": "Basic antivirus content still downloads without it; its command-and-control, EDL and DNS parts need Threat Prevention."
+    },
+    "content.wildfire": {
+      "needs": [
+        "wildfire"
+      ],
+      "note": "Without a WildFire licence the firewall gets WildFire signatures only with the daily antivirus update."
+    },
+    "content.url": {
+      "needs": [
+        "url_filtering"
+      ],
+      "note": "The URL database (PAN-DB) needs a URL Filtering licence."
+    },
+    "cloud.url": {
+      "needs": [
+        "url_filtering"
+      ],
+      "note": "Advanced Threat Prevention and Advanced WildFire also query PAN-DB, so URL cloud traffic alone is no proof of a URL licence."
+    },
+    "cloud.url_history": {
+      "needs": [
+        "url_filtering"
+      ],
+      "note": ""
+    },
+    "cloud.dns_security_history": {
+      "needs": [
+        "dns_security"
+      ],
+      "note": ""
+    },
+    "cloud.client.ADNS": {
+      "needs": [
+        "advanced_dns_security"
+      ],
+      "note": ""
+    },
+    "cloud.client.AdnsTelemetry": {
+      "needs": [
+        "advanced_dns_security"
+      ],
+      "note": ""
+    },
+    "cloud.client.WifUpload": {
+      "needs": [
+        "advanced_threat_prevention",
+        "advanced_wildfire",
+        "advanced_url_filtering",
+        "enterprise_dlp",
+        "saas_security_inline",
+        "ai_access_security"
+      ],
+      "note": "This one cloud connection carries the inline cloud analysis of five subscriptions."
+    },
+    "cloud.ml_engines": {
+      "needs": [
+        "wildfire",
+        "url_filtering"
+      ],
+      "note": "Inline machine learning needs WildFire (files) or a URL licence (web pages)."
+    },
+    "activity.malicious_urls": {
+      "needs": [
+        "url_filtering"
+      ],
+      "note": "Without a URL licence the predefined malicious categories are never assigned."
+    },
+    "bestpractice.PRF-URL-MALICIOUS": {
+      "needs": [
+        "url_filtering"
+      ],
+      "note": "Predefined URL categories need a URL licence; custom categories and URL lists still work without one."
+    },
+    "bestpractice.PRF-URL-SUSPICIOUS": {
+      "needs": [
+        "url_filtering"
+      ],
+      "note": "Predefined URL categories need a URL licence; custom categories and URL lists still work without one."
+    },
+    "bestpractice.PRF-URL-UNLISTED": {
+      "needs": [
+        "url_filtering"
+      ],
+      "note": "Predefined URL categories need a URL licence."
+    },
+    "bestpractice.PRF-URL-RISK": {
+      "needs": [
+        "url_filtering"
+      ],
+      "note": "Risk ratings come with the predefined URL categories - they need a URL licence."
+    },
+    "bestpractice.GP-HIP": {
+      "needs": [
+        "globalprotect"
+      ],
+      "note": "The GlobalProtect portal and gateways work without a licence; host information (HIP) checks need the GlobalProtect subscription."
+    },
+    "bestpractice.POL-EDL-BLOCK": {
+      "needs": [
+        "threat_prevention"
+      ],
+      "note": "Palo Alto's predefined IP lists come with Threat Prevention; your own IP lists work without it."
+    },
+    "bestpractice.PRF-ANTIVIRUS": {
+      "needs": [
+        "threat_prevention"
+      ],
+      "note": "Antivirus signatures need Threat Prevention."
+    },
+    "bestpractice.PRF-VULNERABILITY": {
+      "needs": [
+        "threat_prevention"
+      ],
+      "note": "Vulnerability signatures need Threat Prevention."
+    },
+    "bestpractice.PRF-DNS-SINKHOLE": {
+      "needs": [
+        "threat_prevention"
+      ],
+      "note": "The local DNS signatures and the sinkhole need Threat Prevention; the DNS Security categories need DNS Security as well."
+    },
+    "cloud.ip_defense": {
+      "needs": [
+        "advanced_ip_defense"
+      ],
+      "note": "Cloud connectivity does not establish zone-profile enforcement."
+    }
+  },
+  "upgrades": [
+    {
+      "id_from": "threat_prevention",
+      "id_to": "advanced_threat_prevention",
+      "adds": "Advanced Threat Prevention keeps all Threat Prevention signatures. It adds machine-learning analysis that inspects live traffic for attack and command-and-control patterns not yet covered by any signature. This narrows the window between a new attack appearing and the firewall being able to stop it.",
+      "page": {
+        "url": "https://docs.paloaltonetworks.com/advanced-threat-prevention/activation-and-onboarding/threat-prevention-license-options",
+        "title": "Threat Prevention -> Advanced Threat Prevention"
+      }
+    },
+    {
+      "id_from": "wildfire",
+      "id_to": "advanced_wildfire",
+      "adds": "Advanced WildFire adds a deeper cloud analysis stage that inspects a program's memory while it runs, to catch malware designed to evade sandboxes. On PAN-OS 11.1 and later it can also hold an executable download until cloud machine-learning models have judged it.",
+      "page": {
+        "url": "https://docs.paloaltonetworks.com/advanced-wildfire/administration/advanced-wildfire-overview/advanced-wildfire-subscription",
+        "title": "WildFire -> Advanced WildFire"
+      }
+    },
+    {
+      "id_from": "url_filtering",
+      "id_to": "advanced_url_filtering",
+      "adds": "Advanced URL Filtering contains everything the older URL Filtering subscription did and adds live analysis of web pages that are too new to be in the URL database. The older subscription is no longer sold, so renewals move to Advanced URL Filtering.",
+      "page": {
+        "url": "https://docs.paloaltonetworks.com/ngfw/administration/subscriptions/all-subscriptions",
+        "title": "URL Filtering (PAN-DB, legacy) -> Advanced URL Filtering"
+      }
+    },
+    {
+      "id_from": "dns_security",
+      "id_to": "advanced_dns_security",
+      "adds": "Advanced DNS Security includes DNS Security and also checks the answers DNS servers return, which reveals hijacked domains and stale DNS records on your own public domains that attackers could take over. Full response analysis needs PAN-OS 11.2 or later.",
+      "page": {
+        "url": "https://docs.paloaltonetworks.com/dns-security/activation-and-onboarding/enable-advanced-dns-security",
+        "title": "DNS Security -> Advanced DNS Security"
+      }
+    },
+    {
+      "id_from": "advanced_threat_prevention",
+      "id_to": "advanced_threat_prevention_plus",
+      "adds": "Includes Advanced Threat Prevention and adds Frontier Virtual Patching. PA-Series requires PAN-OS 12.2.4 or later; VM-Series requires Software NGFW Credits (VM Flex), with platform support checked separately. Generic vulnerability settings, content-download jobs and ATP cloud health do not establish virtual patching operation.",
+      "page": {
+        "url": "https://docs.paloaltonetworks.com/advanced-threat-prevention/activation-and-onboarding/threat-prevention-license-options",
+        "title": "Advanced Threat Prevention licence options"
+      }
+    }
+  ],
+  "names": {
+    "threat_prevention": "Threat Prevention",
+    "advanced_threat_prevention": "Advanced Threat Prevention",
+    "advanced_threat_prevention_plus": "Advanced Threat Prevention Plus",
+    "wildfire": "WildFire",
+    "advanced_wildfire": "Advanced WildFire",
+    "url_filtering": "URL Filtering",
+    "advanced_url_filtering": "Advanced URL Filtering",
+    "dns_security": "DNS Security",
+    "advanced_dns_security": "Advanced DNS Security",
+    "strata_logging_service": "Strata Logging Service",
+    "globalprotect": "GlobalProtect",
+    "globalprotect_portal_legacy": "GlobalProtect Portal (retired licence)",
+    "sd_wan": "SD-WAN",
+    "device_security": "Device Security (IoT)",
+    "enterprise_dlp": "Enterprise Data Loss Prevention (Enterprise DLP)",
+    "saas_security_inline": "SaaS Security Inline (includes App-ID Cloud Engine)",
+    "ai_access_security": "AI Access Security",
+    "strata_cloud_manager": "Strata Cloud Manager / AIOps",
+    "cloud_identity_engine": "Cloud Identity Engine",
+    "web_proxy": "Web Proxy",
+    "autofocus": "AutoFocus",
+    "virtual_systems": "Virtual Systems",
+    "decryption_port_mirror": "Decryption Port Mirror",
+    "network_packet_broker": "Network Packet Broker (formerly Decryption Broker)",
+    "advanced_ip_defense": "Advanced IP Defense",
+    "vm_capacity": "VM-Series capacity licence (fixed model, 'PA-VM')",
+    "support_standard": "Standard support",
+    "support_premium": "Premium support",
+    "support_platinum": "Platinum support",
+    "support_premium_partner": "Premium Partner support",
+    "software_warranty": "Software warranty",
+    "prisma_access_agent": "Prisma Agent for NGFW",
+    "advanced_sd_wan": "Advanced SD-WAN",
+    "device_security_enterprise": "Enterprise Device Security",
+    "device_security_medical": "Medical Device Security",
+    "device_security_ot": "OT Device Security",
+    "device_security_x": "Device Security X",
+    "dlp_genai": "DLP for GenAI applications",
+    "dlp_saas_api": "DLP for SaaS API",
+    "data_security": "Data Security (SaaS Security API)",
+    "casb_x": "CASB-X",
+    "casb_pa": "CASB-PA",
+    "scm_essentials": "Strata Cloud Manager Essentials",
+    "scm_pro": "Strata Cloud Manager Pro",
+    "aiops_premium": "AIOps for NGFW Premium",
+    "enterprise_support_pro": "Enterprise Support Agreement Pro",
+    "vm_flex": "VM-Series Software NGFW Credits (VM Flex)",
+    "ela": "Enterprise License Agreement",
+    "ela8": "ELA8",
+    "precision_ai_legacy": "Precision AI Network Security Bundle",
+    "precision_ai_pro": "Precision AI Pro Bundle",
+    "precision_ai_enterprise": "Precision AI Enterprise Bundle",
+    "sspm": "SaaS Security Posture Management",
+    "behavior_threats": "Behavior Threats",
+    "saas_agent_security": "SaaS Agent Security",
+    "email_dlp": "Email DLP",
+    "endpoint_dlp": "Endpoint DLP",
+    "core_security_bundle": "Core Security Bundle",
+    "panorama_device_management": "Panorama device management capacity"
+  },
+  "recommend": {
+    "threat_prevention": "advanced_threat_prevention",
+    "wildfire": "advanced_wildfire",
+    "url_filtering": "advanced_url_filtering",
+    "dns_security": "advanced_dns_security"
+  }
+}
