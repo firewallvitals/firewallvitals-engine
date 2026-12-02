@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Browse all 143 PAN-OS checks
+    url: https://firewallvitals.com/checks
+    about: Full auto-generated documentation for every check in this engine.
+  - name: Free Browser WebAssembly App (Zero Uploads)
+    url: https://firewallvitals.com/
+    about: Run FirewallVitals locally in your browser with Action & Full PDF reports.

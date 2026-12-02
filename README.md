@@ -1,5 +1,11 @@
 # FirewallVitals Engine (`pan_health`)
 
+[![CI](https://github.com/firewallvitals/firewallvitals-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/firewallvitals/firewallvitals-engine/actions/workflows/ci.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](pyproject.toml)
+[![Zero Dependencies](https://img.shields.io/badge/Dependencies-0_(stdlib_only)-2ea44f.svg)](pyproject.toml)
+[![Checks](https://img.shields.io/badge/PAN--OS_Checks-143-orange.svg)](https://firewallvitals.com/checks)
+
 **Zero-dependency, offline & read-only analysis engine for Palo Alto Networks PAN-OS firewalls (PAN-OS 11, 12, and legacy 10.x).**
 
 This is the open-source Python analysis engine powering [firewallvitals.com](https://firewallvitals.com) — **143 deterministic health, licence, security policy, VPN, traffic, and best-practice checks** written using only the Python standard library.
@@ -31,6 +37,28 @@ cd firewallvitals-engine
 
 # Try it right now on the public IronSkillet template
 python3 -m pan_health --config-xml examples/ironskillet-panos-10.2.xml
+```
+
+### Sample output (IronSkillet PAN-OS 10.2 template)
+
+```markdown
+# PAN-OS health check - panos-01
+source saved configuration · package 1.10.16 · 0 read-only calls
+
+| | Check | Result |
+|---|---|---|
+| ⚠️ | PAN-OS version support | PAN-OS 10.2.0 — standard support ended 2025-08-27; extended support until 2027-03-31 |
+| ℹ️ | Assessed-control score | 89 % of scored controls · 12 assessed, 14 unverified · 11 pass, 0 partial, 1 fail |
+| 🚨 | Admin authentication & password hash | high · not met · 1 local-only admin (adminuser); old MD5 password hash |
+| ❔ | Admin services on internet interfaces | critical · not tested · internet-facing zone roles not supplied (never guesses) |
+| ✅ | Threat, AV & WildFire update schedules | high · met · threats: every-30-mins; anti-virus: hourly; wildfire: real-time |
+| ✅ | Local password complexity | medium · met · complexity: yes; minimum length: 12 |
+| ✅ | SNMP version configuration | medium · met · SNMP v3 |
+| ⚠️ | SSL forward-proxy decryption rules | critical · to review · 0 enabled SSL forward-proxy decryption rule(s) configured |
+
+## What to fix
+- 🚨 Administrator authentication inventory & password-hash type — review assigned
+  authentication paths and MFA; reset old MD5 password hashes.
 ```
 
 Or install locally as a CLI (`pan-health` / `firewallvitals-engine`):
